@@ -40,7 +40,7 @@ async function visit(t, { width = 1440, path = '', blocked = false, mock } = {})
   return page;
 }
 
-for (const path of ['', 'research/smart-energy-iot.html']) {
+for (const path of ['', 'about.html', 'research.html', 'skills.html', 'projects.html', 'training.html', 'faq.html', 'contact.html', 'research/smart-energy-iot.html']) {
   test('links, structured data, accessible markup and manual copy on /' + path, async t => {
     const page = await visit(t, { path });
     const links = await page.evaluate(() => {
@@ -56,7 +56,21 @@ for (const path of ['', 'research/smart-energy-iot.html']) {
     const issues = await page.evaluate(async () =>
       (await axe.run()).violations.map(v => [v.id, v.nodes[0].target]));
     assert.deepEqual(issues, []);
-    if (path) {
+    assert.equal(await page.locator('main h1').count(), 1);
+    if (!path.startsWith('research/')) {
+      assert.equal(await page.locator('main > section').count(), 1);
+      assert.equal(await page.getAttribute('header a[aria-current]', 'href'), path || 'index.html');
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.click('#drawer-open');
+      await page.click('#lang-toggle');
+      await page.keyboard.press('Escape');
+      if (path === 'faq.html') assert.match(await page.textContent('#faq summary'), /आर्यन/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+      await page.click('#drawer-open');
+      await page.click('#lang-toggle');
+      await page.keyboard.press('Escape');
+      if (path !== 'research.html') return;
+    } else {
       await page.setViewportSize({ width: 320, height: 800 });
       await page.click('#lang-toggle');
       assert.match(await page.textContent('.research-abstract'), /कक्षा/);
@@ -75,8 +89,8 @@ test('touch navigation, language switching and content fit', async t => {
     await page.setViewportSize({ width, height: 800 });
     if (width === 320) {
       await page.tap('#drawer-open');
-      await page.tap('.Drawer-links a[href="#projects"]');
-      await page.waitForURL('**/#projects');
+      await page.tap('.Drawer-links a[href="projects.html"]');
+      await page.waitForURL('**/projects.html');
       assert.equal(await page.isVisible('#mobile-drawer'), false);
       await page.tap('#drawer-open');
       await page.locator('.Drawer-scroller').evaluate(el => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
@@ -88,9 +102,9 @@ test('touch navigation, language switching and content fit', async t => {
       if (width <= 540) {
         await page.tap('#lang-toggle');
         assert.ok(await page.isVisible('#audio-toggle'));
-        assert.match(await page.textContent('#faq summary'), /आर्यन/);
+        assert.equal(await page.getAttribute('html','lang'), 'hi');
         await page.tap('#lang-toggle');
-        assert.ok(await page.locator('.hero-subtext strong').count());
+        assert.ok(await page.locator('#repo-search-input').count());
       }
       await page.keyboard.press('Escape');
       await page.waitForSelector('#mobile-drawer', { state: 'hidden' });
@@ -107,7 +121,7 @@ test('touch navigation, language switching and content fit', async t => {
 
 test('blocked storage, offline search, keyboard focus and contact validation', async t => {
   let submissions = 0;
-  const page = await visit(t, { blocked: true, mock(route, url) {
+  const page = await visit(t, { path: 'projects.html', blocked: true, mock(route, url) {
     if (url.hostname === 'api.web3forms.com') submissions++;
     return route.abort();
   } });
@@ -115,6 +129,7 @@ test('blocked storage, offline search, keyboard focus and contact validation', a
   await page.fill('#repo-search-input', 'ReconMaster');
   assert.equal(await page.locator('.repo-card').count(), 1);
   assert.equal(await page.isVisible('#repo-show-more'), false);
+  await page.goto('http://localhost/about.html');
   await page.fill('#cli-input', 'hel');
   await page.keyboard.press('Tab');
   assert.equal(await page.inputValue('#cli-input'), 'help');
@@ -128,6 +143,8 @@ test('blocked storage, offline search, keyboard focus and contact validation', a
   await page.fill('#cli-input', 'bibtex');
   await page.keyboard.press('Enter');
   assert.match(await page.textContent('#term-screen'), /उद्धरण चुनकर/);
+  await page.goto('http://localhost/contact.html');
+  await page.click('#lang-toggle');
   await page.fill('#contact-name', '  ');
   await page.fill('#contact-email', 'test@example.org');
   await page.fill('#contact-message', '  ');
@@ -149,7 +166,7 @@ test('blocked storage, offline search, keyboard focus and contact validation', a
 
 test('pagination, zero stars, show all and cache', async t => {
   const pages = [];
-  const page = await visit(t, { mock(route, url) {
+  const page = await visit(t, { path: 'projects.html', mock(route, url) {
     if (url.hostname !== 'api.github.com') return route.abort();
     if (!url.pathname.endsWith('/repos')) return route.fulfill({ json: { public_repos: 101, followers: 0 } });
     const n = Number(url.searchParams.get('page'));
@@ -169,7 +186,7 @@ test('pagination, zero stars, show all and cache', async t => {
 });
 
 test('successful relay clears fields and rejected clipboard offers manual copy', async t => {
-  const page = await visit(t, { mock(route, url) {
+  const page = await visit(t, { path: 'contact.html', mock(route, url) {
     if (url.hostname === 'api.web3forms.com') {
       return route.fulfill({ json: { success: true }, headers: { 'access-control-allow-origin': '*' } });
     }
@@ -195,6 +212,8 @@ test('hero art, terminal shortcut and unavailable 3D fallback', async t => {
   await page.waitForSelector('#webgl-toggle[aria-pressed="false"]');
   assert.equal(await page.locator('.identity-visual img').evaluate(img => getComputedStyle(img).opacity), '1');
   await page.click('#terminal-link');
+  await page.waitForURL('**/about.html#cli-input');
+  await page.waitForSelector('#cli-input:focus');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'cli-input');
   await page.keyboard.type('help');
   await page.keyboard.press('Enter');
@@ -203,8 +222,8 @@ test('hero art, terminal shortcut and unavailable 3D fallback', async t => {
 
 test('bilingual quiz keeps progress, explains answers and restarts', async t => {
   const page = await visit(t);
-  await page.click('#primary-nav a[href="#training"]');
-  await page.waitForSelector('#primary-nav a[href="#training"][aria-current="location"]');
+  await page.click('#primary-nav a[href="training.html"]');
+  await page.waitForSelector('#primary-nav a[href="training.html"][aria-current="page"]');
   assert.equal(await page.locator('#primary-nav [aria-current]').count(), 1);
   const options = page.locator('#practice-choices button');
   await options.nth(1).click();
@@ -229,7 +248,7 @@ test('bilingual quiz keeps progress, explains answers and restarts', async t => 
 });
 
 test('resetting an empty search restores the catalog and input focus', async t => {
-  const page = await visit(t, { width: 390 });
+  const page = await visit(t, { path: 'projects.html', width: 390 });
   await page.click('[data-filter="tools"]');
   await page.fill('#repo-search-input', 'no-such-project-123');
   await page.click('.reset-search');
@@ -240,29 +259,33 @@ test('resetting an empty search restores the catalog and input focus', async t =
 
 test('skills, terminal help, FAQ and contact shortcuts work from the keyboard', async t => {
   const page = await visit(t);
+  await page.click('#primary-nav a[href="about.html"]');
   await page.click('.terminal-help');
   assert.match(await page.textContent('#term-screen'), /Available Commands/);
   assert.equal(await page.evaluate(() => document.activeElement.id), 'cli-input');
+  await page.click('#primary-nav a[href="skills.html"]');
   await page.locator('.skill-row summary').nth(2).press('Enter');
   assert.equal(await page.locator('.skill-row[open]').count(), 1);
   assert.equal(await page.getAttribute('.skill-row[open] progress', 'value'), '88');
+  await page.goto('http://localhost/#faq');
+  await page.waitForURL('**/faq.html');
   await page.click('#faq-toggle');
   assert.equal(await page.locator('.faq-item[open]').count(), 5);
   await page.click('#faq-toggle');
   assert.equal(await page.locator('.faq-item[open]').count(), 0);
   await page.click('#faq-contact summary');
   await page.click('#faq-contact .faq-jump');
-  await page.waitForURL('**/#contact');
+  await page.waitForURL('**/contact.html');
   await page.fill('#contact-message', 'My existing draft');
   await page.click('[data-i18n="topic.training"]');
   assert.equal(await page.inputValue('#contact-subject'), 'Hindi workshop');
   assert.equal(await page.inputValue('#contact-message'), 'My existing draft');
   await page.click('.footer-top');
-  await page.waitForURL('**/#page-top');
+  await page.waitForURL('**/contact.html#page-top');
 });
 
 test('mobile project view persists and preview restores focus', async t => {
-  const page = await visit(t, {width: 390});
+  const page = await visit(t, {path: 'projects.html', width: 390});
   await page.click('[data-view="list"]');
   await page.reload();
   assert.equal(await page.getAttribute('[data-view="list"]', 'aria-pressed'), 'true');

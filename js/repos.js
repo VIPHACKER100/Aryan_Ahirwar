@@ -165,7 +165,7 @@ export function initReposDeck(profile) {
     const header = document.createElement('div');
     header.className = 'repo-card-header';
 
-    const title = document.createElement('h3');
+    const title = document.createElement('h2');
     title.className = 'repo-title';
     title.appendChild(
       createSvgIcon(

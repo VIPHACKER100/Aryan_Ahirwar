@@ -1,0 +1,139 @@
+<section id="projects" class="section-wrapper" tabindex="-1">
+  <div class="container">
+    <div class="section-hud-header">
+      <span class="section-tag" data-i18n="ui.repoTag">04 / GitHub</span>
+      <h1 class="section-title">
+        <span data-i18n="projects.titleMain">Open-source</span>
+        <span data-i18n="projects.titleAccent">security tools</span>
+      </h1>
+      <p class="section-desc" data-i18n="intro1">Search my GitHub projects by name, description or programming language.</p>
+    </div>
+
+    <div class="github-summary">
+          <div class="telemetry-row">
+            <span class="telemetry-label" data-i18n="ui.repos">Public repositories</span>
+            <span class="telemetry-val" id="stat-repos">9+</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-label" data-i18n="ui.stars">Stars on listed projects</span>
+            <span class="telemetry-val" id="stat-stars">8</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-label" data-i18n="ui.followers">GitHub followers</span>
+            <span class="telemetry-val" id="stat-followers">—</span>
+          </div>
+    </div>
+    <search class="projects-deck-filter" aria-label="Filter and search repositories" data-hi-label="प्रोजेक्ट खोजें और छाँटें">
+      <div class="filter-pills" id="project-filters" role="group" aria-label="Repository category filter" data-hi-label="प्रोजेक्ट श्रेणी">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="projects.all">All projects</button>
+        <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false" data-i18n="projects.tools">Security tools</button>
+        <button type="button" class="filter-btn" data-filter="recon" aria-pressed="false" data-i18n="projects.recon">Recon &amp; OSINT</button>
+        <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false" data-i18n="projects.ai">AI / Automation</button>
+      </div>
+
+      <div class="repo-controls-right">
+        <div class="search-box-wrap">
+          <label for="repo-search-input" class="visually-hidden" data-i18n="projects.search">Search security repositories</label>
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="search"
+            id="repo-search-input"
+            name="q"
+            placeholder="Search projects…" data-hi-placeholder="प्रोजेक्ट खोजें…"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="search"
+          >
+        </div>
+
+        <label for="repo-sort-select" class="visually-hidden" data-i18n="projects.sort">Sort repositories</label>
+        <select id="repo-sort-select" class="sort-select" aria-label="Sort repositories" data-hi-label="क्रम चुनें">
+          <option value="featured" data-i18n="sort.featured">Sort: Featured</option>
+          <option value="stars" data-i18n="sort.stars">Sort: Most Stars</option>
+          <option value="updated" data-i18n="sort.updated">Sort: Recently Updated</option>
+        </select>
+      </div>
+    </search>
+
+    <div class="repo-toolbar">
+      <span id="repo-results-live" role="status" aria-live="polite"></span>
+      <div class="view-switch" role="group" aria-label="Project layout" data-hi-label="प्रोजेक्ट दिखाने का तरीका" hidden>
+        <button type="button" data-view="grid" aria-pressed="true" aria-controls="repos-container">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1h5v5H1zm9 0h5v5h-5zM1 10h5v5H1zm9 0h5v5h-5z"/></svg>
+          <span data-i18n="projects.grid">Grid</span>
+        </button>
+        <button type="button" data-view="list" aria-pressed="false" aria-controls="repos-container">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg>
+          <span data-i18n="projects.list">List</span>
+        </button>
+      </div>
+    </div>
+    <dialog id="project-dialog" aria-labelledby="project-name">
+      <form method="dialog"><button class="close-project" aria-label="Close project" data-hi-label="प्रोजेक्ट बंद करें" autofocus>×</button></form>
+      <span class="section-tag">GitHub</span>
+      <h2 id="project-name"></h2>
+      <p id="project-description" lang="en"></p>
+      <dl id="project-facts"></dl>
+      <a class="btn btn-primary" id="project-source" target="_blank" rel="noopener noreferrer" data-i18n="projects.open">View on GitHub ↗</a>
+    </dialog>
+
+    <div class="repos-grid" id="repos-container">
+      <!-- Populated immediately on hydration with flagship snapshot to prevent CLS -->
+      <article class="surface-card repo-card">
+        <div class="repo-card-top">
+          <div class="repo-card-header">
+            <h2 class="repo-title">ReconMaster <span class="repo-badge featured-badge" data-i18n="ui.featured">FLAGSHIP</span></h2>
+            <span class="repo-stars">★ 2</span>
+          </div>
+          <p class="repo-desc">Comprehensive reconnaissance framework integrating multiple security tools for subdomain discovery, DNS validation, and asset mapping.</p>
+        </div>
+        <div class="repo-card-bottom">
+          <div class="repo-tags"><span class="repo-tag">Python</span><span class="repo-tag">RECON</span></div>
+          <div class="repo-links"><a href="https://github.com/VIPHACKER100/ReconMaster" class="repo-link" target="_blank" rel="noopener noreferrer">Access Source &nearr;</a></div>
+        </div>
+      </article>
+      <article class="surface-card repo-card">
+        <div class="repo-card-top">
+          <div class="repo-card-header">
+            <h2 class="repo-title">VIPSQLi <span class="repo-badge featured-badge" data-i18n="ui.featured">FLAGSHIP</span></h2>
+            <span class="repo-stars">★ 1</span>
+          </div>
+          <p class="repo-desc">Fast, accurate, and safe SQL injection triage tool identifying real vulnerabilities in under 30 seconds without destructive payloads.</p>
+        </div>
+        <div class="repo-card-bottom">
+          <div class="repo-tags"><span class="repo-tag">Python</span><span class="repo-tag">TOOLS</span></div>
+          <div class="repo-links"><a href="https://github.com/VIPHACKER100/VIPSQLi" class="repo-link" target="_blank" rel="noopener noreferrer">Access Source &nearr;</a></div>
+        </div>
+      </article>
+      <article class="surface-card repo-card">
+        <div class="repo-card-top">
+          <div class="repo-card-header">
+            <h2 class="repo-title">DarkWin-AATK <span class="repo-badge featured-badge" data-i18n="ui.featured">FLAGSHIP</span></h2>
+            <span class="repo-stars">★ 1</span>
+          </div>
+          <p class="repo-desc">Advanced Automation Toolkit tailored for ethical hackers, bug bounty researchers, and rapid security reconnaissance.</p>
+        </div>
+        <div class="repo-card-bottom">
+          <div class="repo-tags"><span class="repo-tag">Python</span><span class="repo-tag">TOOLS</span></div>
+          <div class="repo-links"><a href="https://github.com/VIPHACKER100/DarkWin-AATK" class="repo-link" target="_blank" rel="noopener noreferrer">Access Source &nearr;</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="repo-show-more-wrap" id="repo-show-more-wrap" hidden>
+      <button type="button" class="btn btn-outline" id="repo-show-more">Show All Modules</button>
+    </div>
+
+    <div class="repo-status-footer">
+      <div id="repo-sync-status">$ sync status: initializing...</div>
+      <a href="https://github.com/VIPHACKER100?tab=repositories" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="projects.github">View full catalog on GitHub</span> &rarr;
+      </a>
+    </div>
+  </div>
+</section>

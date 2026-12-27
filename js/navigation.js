@@ -2,12 +2,23 @@ import { translate } from './i18n.js';
 /**
  * Modern Navigation Suite:
  * 1. Native modal <dialog> swipe navigation drawer with scroll-snap + fallbacks
- * 2. Single active section shared by navigation and the mobile drawer
+ * 2. Legacy bookmark support
  * 3. Compositor-only scroll-progress scaleX fallback when animation-timeline is unsupported
  */
 export function initNavigation() {
   initSwipeDrawer();
-  initScrollspy();
+  // Keep bookmarks from the former single-page site working.
+  function followBookmark() {
+    if (!document.getElementById('hero')) return;
+    const id = location.hash.slice(1);
+    if (id === 'hero-terminal') location.replace('about.html#cli-input');
+    else if (id.startsWith('faq-')) location.replace('faq.html' + location.hash);
+    else if (['about', 'research', 'skills', 'projects', 'training', 'faq', 'contact'].includes(id)) {
+      location.replace(id + '.html');
+    }
+  }
+  followBookmark();
+  window.addEventListener('hashchange', followBookmark);
   initFAQ();
   initScrollProgressFallback();
 }
@@ -82,39 +93,6 @@ function initSwipeDrawer() {
       { passive: true }
     );
   }
-}
-
-function initScrollspy() {
-  const sections = [...document.querySelectorAll('main > section[id]')];
-  const links = document.querySelectorAll('#primary-nav a, .header-contact, .Drawer-links a[href^="#"]');
-  let active;
-  let scheduled = false;
-
-  function update() {
-    scheduled = false;
-    const marker = Math.max(96, window.innerHeight * 0.24);
-    let current = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top > marker) break;
-      current = section;
-    }
-    if (!current || current === active) return;
-    active = current;
-    for (const link of links) {
-      if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-
-  function schedule() {
-    if (!scheduled) requestAnimationFrame(update);
-    scheduled = true;
-  }
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  const observer = new ResizeObserver(schedule);
-  sections.forEach(section => observer.observe(section));
-  update();
 }
 
 function initScrollProgressFallback() {

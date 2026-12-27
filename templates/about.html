@@ -1,0 +1,88 @@
+<section id="about" class="section-wrapper" tabindex="-1">
+  <div class="container">
+    <div class="section-hud-header">
+      <span class="section-tag" data-i18n="ui.aboutTag">01 / Profile</span>
+      <h1 class="section-title">
+        <span data-i18n="about.titleMain">About</span>
+        <span data-i18n="about.titleAccent">me</span>
+      </h1>
+      <p class="section-desc" data-i18n="about.desc">I founded VIPHACKER.100 in 2023 to make practical cybersecurity training accessible to Hindi speakers.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="profile-path">
+        <div>
+          <span class="path-date" data-i18n="profile.study">Education</span>
+          <h2 data-i18n="profile.degree">Computer applications</h2>
+          <p data-i18n="bio0">I’m a BCA student at SAGE University, Indore, based in Shujalpur, Madhya Pradesh.</p>
+        </div>
+        <div>
+          <time class="path-date" datetime="2023-07" data-i18n="profile.start">July 2023</time>
+          <h2><a href="training.html">VIPHACKER.100 <span aria-hidden="true">↘</span></a></h2>
+          <p data-i18n="bio2">I teach students in Hindi how to practice in a lab, respect the agreed scope and report vulnerabilities responsibly.</p>
+        </div>
+        <div>
+          <time class="path-date" datetime="2026-04-23" data-i18n="profile.date">April 2026</time>
+          <h2><a href="research.html"><span data-i18n="profile.publication">Classroom energy research</span> <span aria-hidden="true">↘</span></a></h2>
+          <p data-i18n="profile.studyText">I co-authored a study on how computer vision and IoT can reduce electricity waste in classrooms. The study looks at a common classroom problem. A student reading quietly can sit still long enough for a motion sensor to miss them.</p>
+        </div>
+      </div>
+
+      <!-- Portfolio terminal -->
+      <div class="terminal-hud" role="region" id="hero-terminal" tabindex="-1" aria-label="Interactive portfolio command terminal" data-hi-label="पोर्टफ़ोलियो टर्मिनल">
+        <div class="terminal-header">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+          </div>
+          <div class="terminal-title">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+            recon@viphacker100:~#
+          </div>
+          <button type="button" class="terminal-help" data-i18n="profile.help">Help</button>
+        </div>
+
+        <div class="terminal-screen" id="term-screen" tabindex="0" lang="en" role="log" aria-live="polite" aria-relevant="additions text">
+          <div class="t-line success">Welcome to Aryan’s portfolio.</div>
+          <div class="t-line">Type <strong>help</strong> to list commands, or try a shortcut below.</div>
+          <div class="t-line prompt">recon@viphacker100:~# whoami</div>
+          <div class="t-line info">Aryan Ahirwar · VIPHACKER.100</div>
+          <div class="t-line">Security researcher and Hindi educator</div>
+        </div>
+
+        <div class="quick-commands" role="group" aria-label="Quick terminal commands" data-hi-label="त्वरित कमांड">
+          <button type="button" class="quick-cmd-btn" data-cmd="whoami">$ whoami</button>
+          <button type="button" class="quick-cmd-btn purple-btn" data-cmd="paper">$ paper</button>
+          <button type="button" class="quick-cmd-btn purple-btn" data-cmd="bibtex">$ bibtex</button>
+          <button type="button" class="quick-cmd-btn" data-cmd="repos">$ repos</button>
+          <button type="button" class="quick-cmd-btn" data-cmd="security">$ security</button>
+          <button type="button" class="quick-cmd-btn" data-cmd="scan">$ scan</button>
+          <button type="button" class="quick-cmd-btn" data-cmd="clear">$ clear</button>
+        </div>
+
+        <form class="terminal-input-row" id="cli-form">
+          <label for="cli-input" class="visually-hidden" data-i18n="cmd.input">Terminal command input</label>
+          <span class="terminal-prompt-label" aria-hidden="true">&gt;</span>
+          <input
+            type="text"
+            class="terminal-cli-input"
+            id="cli-input"
+            name="command"
+            placeholder="Try 'help', 'paper', 'bibtex', 'lang hi'..." data-hi-placeholder="‘help’, ‘paper’ या ‘lang en’ लिखें…"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="send"
+          >
+          <button type="submit" class="terminal-run-btn" data-i18n="cmd.run">Run</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>

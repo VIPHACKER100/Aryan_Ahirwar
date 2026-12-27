@@ -49,7 +49,7 @@ jobs:
       - name: Stage clean static deploy bundle
         run: |
           mkdir -p _site
-          cp index.html robots.txt sitemap.xml llms.txt site.webmanifest CNAME _site/
+          cp *.html robots.txt sitemap.xml llms.txt site.webmanifest CNAME _site/
           cp -r css js data assets research .well-known _site/
 
       - name: Configure Pages

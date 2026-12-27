@@ -4,7 +4,9 @@ Official cybersecurity portfolio, peer-reviewed research dossier, and open-sourc
 
 ## Architecture
 
-Zero-build, modular static web architecture engineered for fast First Contentful Paint, strict Content Security Policy compatibility, and WCAG 2.2 AA accessibility:
+Edit the shared header and footer in `templates/layout.html` and page content in `templates/<section>.html`. Run `python scripts/sync.py` to regenerate the eight root HTML files. The research article remains in `research/smart-energy-iot.html`.
+
+Modular static web architecture engineered for fast First Contentful Paint, strict Content Security Policy compatibility, and WCAG 2.2 AA accessibility:
 
 ```text
 ├── index.html                      # Semantic HTML5 shell, SEO/GEO JSON-LD, <dialog> nav drawer
@@ -12,14 +14,14 @@ Zero-build, modular static web architecture engineered for fast First Contentful
 ├── css/
 │   ├── tokens.css                  # Design tokens, WCAG AA contrast scale, standard scrollbars
 │   ├── base.css                    # Reset, skip-link, :focus-visible, content-visibility, scroll-progress
-│   ├── components.css              # Header scrollspy, Hero, Terminal, Skills (<progress>), Repos, FAQ, Contact
+│   ├── components.css              # Page navigation, Hero, Terminal, Skills (<progress>), Repos, FAQ, Contact
 │   └── drawer.css                  # Native modal <dialog> swipe navigation drawer
 ├── js/
 │   ├── main.js                     # Feature initialization and profile snapshot
 │   ├── clipboard.js                # Shared citation and contact copying with manual fallback
 │   ├── preferences.js              # Storage access with in-memory controller defaults
 │   ├── webgl.js                    # Deferred Three.js r187 ESM cyber-globe (delta-time, visibility pause, 3D toggle)
-│   ├── navigation.js               # <dialog> drawer controller, active section tracking, progress fallback
+│   ├── navigation.js               # <dialog> drawer controller, legacy bookmark handling, progress fallback
 │   ├── practice.js                # Three-question bilingual quiz with local scoring
 │   ├── terminal.js                 # IME-safe Cyber Shell (history, Tab autocomplete, BibTeX/security/lang commands)
 │   ├── repos.js                    # GitHub project cards rendered with DOM nodes (30-min cache, AbortSignal.timeout, featured sort)
@@ -63,7 +65,7 @@ Browser tests intercept third-party requests, including form submissions. The Gi
 ## Configuration Notes
 
 1. **Direct Contact Form Delivery (Web3Forms)**:
-   - Configured with your Web3Forms access key in `index.html` (no-JS progressive fallback) and `data/profile.json` (`contact.web3formsAccessKey`).
+   - Configured with your Web3Forms access key in `contact.html` (no-JS progressive fallback) and `data/profile.json` (`contact.web3formsAccessKey`).
    - Submissions relay directly via AJAX (`https://api.web3forms.com/submit`) with honeypot spam protection, and gracefully fall back to one-click **WhatsApp**, **Email App**, and **Copy Message** buttons if the network or relay is unreachable.
 2. **Custom Domain (`aryanahirwar.in`)**:
    - All canonical URLs, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt`, `llms.txt`, `.well-known/security.txt`, `assets/og-card.png`, and `CNAME` are configured for `https://aryanahirwar.in/`.

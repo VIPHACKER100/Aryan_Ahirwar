@@ -26,16 +26,11 @@ start(initReposDeck, profile);
 start(initPractice);
 start(initContactForm, profile, CyberAudio);
 
-bindCopy('copy-phone-trigger', 'copy-phone-toast', profile.contact.phoneHref, 'Phone number copied.', CyberAudio);
-bindCopy('copy-email-trigger', 'copy-toast', profile.contact.email, 'Email address copied.', CyberAudio);
-bindCitations(profile.research, CyberAudio);
-
-document.getElementById('terminal-link').addEventListener('click', event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  document.getElementById('hero-terminal').scrollIntoView({ block: 'center' });
-  document.getElementById('cli-input').focus({ preventScroll: true });
-});
+if (profile.contact) {
+  bindCopy('copy-phone-trigger', 'copy-phone-toast', profile.contact.phoneHref, 'Phone number copied.', CyberAudio);
+  bindCopy('copy-email-trigger', 'copy-toast', profile.contact.email, 'Email address copied.', CyberAudio);
+}
+bindCitations(profile.research ?? {}, CyberAudio);
 
 const clock = document.getElementById('local-time');
 const indiaTime = new Intl.DateTimeFormat('en-GB', {
@@ -47,4 +42,4 @@ function updateClock() {
   clock.textContent = `${indiaTime.format(now)} IST`;
   setTimeout(updateClock, 60000 - now.getTime() % 60000);
 }
-updateClock();
+if (clock) updateClock();

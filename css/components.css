@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HEADER HUD & MODERN SCROLLSPY NAVIGATION
+   HEADER AND PAGE NAVIGATION
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -56,8 +56,8 @@
   transform: scaleX(0);
   transition: transform .2s;
 }
-#primary-nav a:is(:hover,[aria-current="location"]) { color: var(--cyber-emerald); }
-#primary-nav a:is(:hover,[aria-current="location"])::after { transform: scaleX(1); }
+#primary-nav a:is(:hover,[aria-current="page"]) { color: var(--cyber-emerald); }
+#primary-nav a:is(:hover,[aria-current="page"])::after { transform: scaleX(1); }
 
 .hud-toggle-btn, #drawer-open, #webgl-toggle {
   background: transparent;
@@ -507,9 +507,9 @@
   letter-spacing: .09em;
   color: var(--cyber-emerald);
 }
-.profile-path h3 { margin: 5px 0; font: 600 24px/1.25 var(--font-display); letter-spacing: -.03em; }
-.profile-path h3 a { color: inherit; text-decoration: none; }
-.profile-path h3 a:hover, .profile-path h3 [aria-hidden] { color: var(--cyber-emerald); }
+.profile-path h2 { margin: 5px 0; font: 600 24px/1.25 var(--font-display); letter-spacing: -.03em; }
+.profile-path h2 a { color: inherit; text-decoration: none; }
+.profile-path h2 a:hover, .profile-path h2 [aria-hidden] { color: var(--cyber-emerald); }
 .profile-path p { color: var(--text-dim); max-width: 53ch; font-size: 15px; }
 .terminal-help, .preview-project, .topic-options button {
   cursor: pointer;
@@ -527,7 +527,7 @@
 .github-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0,1fr));
-  margin-top: 32px;
+  margin-block: 32px;
   gap: 16px;
 }
 .telemetry-row {
@@ -954,7 +954,7 @@
   margin-bottom: 32px;
 }
 
-.train-card h3 {
+.train-card h2 {
   font-family: var(--font-display);
   font-size: 19px;
   font-weight: 700;
@@ -1585,7 +1585,7 @@ textarea.form-control {
   color: var(--cyber-emerald);
   font: 500 15px var(--font-mono);
 }
-.lessons h3, #practice-question {
+.lessons h2, #practice-question {
   font: 600 clamp(21px, 1.8vw, 27px)/1.3 var(--font-display);
   letter-spacing: -.025em;
 }
@@ -1602,7 +1602,7 @@ textarea.form-control {
   padding: clamp(20px, 3vw, 38px);
 }
 .practice-heading { display: flex; align-items: center; justify-content: space-between; }
-.practice-heading h3 { font: inherit; text-transform: uppercase; letter-spacing: .09em; }
+.practice-heading h2 { font: inherit; text-transform: uppercase; letter-spacing: .09em; }
 .practice-track { margin: 14px 0 24px; height: 3px; background: var(--panel-border); }
 .practice-track span { display: block; height: 100%; background: var(--cyber-emerald); transition: width .25s; }
 #practice-choices { display: grid; gap: 10px; margin-top: 24px; }
@@ -1790,7 +1790,7 @@ body:has(#project-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 600px) {
   .profile-path > div { padding-left: 22px; }
-  .profile-path h3 { font-size: 21px; }
+  .profile-path h2 { font-size: 21px; }
   .terminal-title { font-size: 11px; }
   .skill-art { max-width: 240px; }
   .skill-row summary { gap: 12px; }
