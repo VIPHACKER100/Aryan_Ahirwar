@@ -43,6 +43,9 @@ async function visit(t, { width = 1440, path = '', blocked = false, mock } = {})
 for (const path of ['', 'about.html', 'research.html', 'skills.html', 'projects.html', 'training.html', 'faq.html', 'contact.html', 'research/smart-energy-iot.html']) {
   test('links, structured data, accessible markup and manual copy on /' + path, async t => {
     const page = await visit(t, { path });
+    if (path === 'about.html') assert.equal(await page.locator('#certificates li').count(), 6);
+    if (path === 'projects.html') assert.deepEqual(
+      await page.locator('#featured-projects h3').allTextContents(), ['Inkflow ↗', 'DarkWin']);
     const links = await page.evaluate(() => {
       document.querySelectorAll('script[type="application/ld+json"]').forEach(el => JSON.parse(el.textContent));
       return [...document.links].filter(a => a.origin === location.origin).map(a => a.href);

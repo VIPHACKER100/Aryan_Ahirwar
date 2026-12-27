@@ -9,6 +9,12 @@ const STORAGE_KEY = 'vh_lang';
 
 const TRANSLATIONS = {
   hi: {
+    'linkedin.source': 'LinkedIn प्रोफ़ाइल देखें ↗',
+    'linkedin.certificates': 'प्रमाणपत्र',
+    'linkedin.jump': 'प्रमाणपत्र देखें ↓',
+    'linkedin.featured': 'चुनिंदा प्रोजेक्ट',
+    'linkedin.inkflow': 'Inkflow ब्राउज़र में टाइप किए गए नोट्स को हस्तलिखित रूप देता है। अपने अक्षर ट्रेस करें, ऑफ़लाइन काम करें और पन्ने को PDF या चित्र के रूप में सहेजें।',
+    'linkedin.darkwin': 'DarkWin विद्यार्थियों को Windows पर साइबर सुरक्षा लैब बनाने में मदद करता है। इसमें सेटअप स्क्रिप्ट, टूल की सूची और सिस्टम की ज़रूरतें समझाने वाली गाइड हैं।',
     'profile.study': 'शिक्षा',
     'profile.degree': 'कंप्यूटर एप्लिकेशन',
     'profile.start': 'जुलाई 2023',
