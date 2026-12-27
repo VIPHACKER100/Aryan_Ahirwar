@@ -21,6 +21,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check scripts, embedded data and browser behavior
+        run: |
+          python3 scripts/sync.py --check
+          for file in js/*.js; do node --check "$file"; done
+          npm ci --ignore-scripts
+          npx playwright-core install --with-deps chromium
+          npm test
+
       - name: Validate JSON and XML artifacts
         run: |
           python3 -c "import json; json.load(open('data/profile.json')); json.load(open('site.webmanifest'))"

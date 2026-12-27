@@ -44,7 +44,13 @@ export const CyberAudio = (() => {
 
   return {
     async toggle() {
-      const ctx = ensureContext();
+      let ctx;
+      try {
+        ctx = ensureContext();
+      } catch {
+        return false;
+      }
+      if (!ctx) return false;
       if (muted && ctx && ctx.state === 'suspended') {
         try {
           await ctx.resume();

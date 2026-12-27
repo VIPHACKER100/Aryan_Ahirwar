@@ -48,14 +48,14 @@
 .Drawer-scroller::after {
   content: '';
   scroll-snap-align: end;
-  scroll-initial-target: nearest;
+
 }
 
 .Drawer-sheet {
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100svh;
-  background: rgba(8, 13, 21, 0.98);
+  background: var(--bg-deep);
   color: var(--text-main);
   border-right: 1px solid var(--panel-border-bright);
   box-shadow: 12px 0 40px rgba(0, 0, 0, 0.75);
@@ -75,7 +75,7 @@
 }
 
 .Drawer-close {
-  background: rgba(15, 24, 38, 0.95);
+  background: var(--bg-card);
   border: 1px solid var(--panel-border);
   color: var(--cyber-emerald);
   width: 44px;
@@ -88,14 +88,14 @@
 
 .Drawer-close:hover {
   border-color: var(--cyber-emerald);
-  background: rgba(0, 255, 136, 0.14);
+  background: var(--panel-border);
 }
 
 .Drawer-links {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
 .Drawer-links a {
@@ -104,8 +104,8 @@
   min-height: 46px;
   padding: 10px 14px;
   border-radius: 8px;
-  background: rgba(15, 24, 38, 0.72);
-  border: 1px solid rgba(0, 255, 136, 0.14);
+  background: var(--bg-card);
+  border: 1px solid var(--panel-border);
   color: var(--text-main);
   font-family: var(--font-mono);
   font-size: 14px;

@@ -1,3 +1,5 @@
+import { translate } from './i18n.js';
+
 /**
  * Interactive Cyber Command Console (recon@viphacker100)
  * - IME-safe Enter handling (isComposing || keyCode === 229) + native <form> submit
@@ -30,6 +32,7 @@ export function initTerminal(profile, audio, i18n) {
   function printLine(text, type = '') {
     const line = document.createElement('div');
     line.className = type ? `t-line ${type}` : 't-line';
+    if (/[ऀ-ॿ]/.test(text)) line.lang = 'hi';
     line.textContent = text;
     screen.appendChild(line);
     screen.scrollTop = screen.scrollHeight;
@@ -57,6 +60,14 @@ export function initTerminal(profile, audio, i18n) {
 
   const COMMANDS = {
     help() {
+      if (i18n?.getLang() === 'hi') {
+        printLine('कमांड पूरा करने के लिए Tab और इतिहास के लिए ↑ या ↓ दबाएँ।', 'info');
+        printLine('whoami — परिचय | paper — शोध पत्र | bibtex — उद्धरण');
+        printLine('skills — कौशल | repos — प्रोजेक्ट | mission — उद्देश्य');
+        printLine('phone — फ़ोन | contact — संपर्क | security — रिपोर्टिंग नीति');
+        printLine('lang en — अंग्रेज़ी | scan — डेमो | sound — ध्वनि | clear — साफ़ करें');
+        return;
+      }
       printLine('[+] Available Commands (Tab to autocomplete, Up/Down for history):', 'info');
       printLine('  whoami     - Identity & credentials');
       printLine('  paper      - Peer-reviewed research publication & DOI');
@@ -98,15 +109,18 @@ export function initTerminal(profile, audio, i18n) {
     bibtex() {
       printLine('[+] BIBTEX CITATION:', 'purple');
       research.bibtex.split('\n').forEach((row) => printLine(`  ${row}`, 'dim'));
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard
-          .writeText(research.bibtex)
-          .then(() => {
-            printLine('[+] BibTeX copied to clipboard.', 'success');
-            audio.success();
-          })
-          .catch(() => {});
-      }
+      const manual = () => printLine(translate(
+        '[i] Clipboard unavailable. Select and copy the citation above.',
+        'ऊपर दिया गया उद्धरण चुनकर कॉपी करें।'
+      ), 'info');
+      if (!navigator.clipboard?.writeText) return manual();
+      navigator.clipboard
+        .writeText(research.bibtex)
+        .then(() => {
+          printLine(translate('[+] BibTeX copied to clipboard.', 'BibTeX कॉपी हो गया।'), 'success');
+          audio.success();
+        })
+        .catch(manual);
     },
     phone() {
       printLine('[+] DIRECT VOICE / COMMS NODE:', 'success');
@@ -145,11 +159,11 @@ export function initTerminal(profile, audio, i18n) {
     scan() {
       cancelPendingTimers();
       printLine('[*] Starting simulated perimeter verification...', 'dim');
-      scheduleLine(220, () => printLine('[+] TLS 1.3 / HTTPS enforced on origin', 'info'));
-      scheduleLine(460, () => printLine('[+] DOM sink audit: 0 unsafe innerHTML writers active', 'info'));
-      scheduleLine(700, () => printLine('[+] Subresource Integrity (SRI) verified on external ESM', 'info'));
+      scheduleLine(220, () => printLine('[demo] Review HTTPS and response headers.', 'info'));
+      scheduleLine(460, () => printLine('[demo] Check how untrusted text is rendered.', 'info'));
+      scheduleLine(700, () => printLine('[demo] Check third-party dependency integrity.', 'info'));
       scheduleLine(960, () => {
-        printLine('[+] Verification complete: Perimeter nominal.', 'success');
+        printLine('[i] Simulation complete. No live checks were performed.', 'info');
         audio.success();
       });
     },
@@ -208,7 +222,10 @@ export function initTerminal(profile, audio, i18n) {
     if (Object.hasOwn(COMMANDS, cmd)) {
       COMMANDS[cmd](args.join(' '));
     } else {
-      printLine(`[-] Command not recognized: "${trimmed}". Type 'help' for options.`, 'warning');
+      printLine(translate(
+        `[-] Command not recognized: "${trimmed}". Type 'help' for options.`,
+        'कमांड उपलब्ध नहीं है। help लिखें।'
+      ), 'warning');
       audio.error();
     }
   }
@@ -247,15 +264,20 @@ export function initTerminal(profile, audio, i18n) {
       return;
     }
 
-    if (event.key === 'Tab') {
+    if (event.key === 'Tab' && !event.shiftKey && !event.isComposing) {
       const partial = input.value.trim().toLowerCase();
       if (!partial) return;
       const match = commandNames.find((name) => name.startsWith(partial));
-      if (match) {
+      if (match && match !== partial) {
         event.preventDefault();
         input.value = match;
       }
     }
+  });
+
+  document.querySelector('.terminal-help')?.addEventListener('click', () => {
+    executeCommand('help');
+    input.focus({ preventScroll: true });
   });
 
   document.querySelectorAll('.quick-cmd-btn').forEach((btn) => {

@@ -1,3 +1,6 @@
+import { translate } from './i18n.js';
+import { bindCopy } from './clipboard.js';
+
 /**
  * Accessible Contact Form Controller:
  * - Replaces broken mailto: POST with Web3Forms AJAX submission when configured
@@ -17,18 +20,59 @@ export function initContactForm(profile, audio) {
   form.noValidate = true;
   const fields = Array.from(form.querySelectorAll('input[required], textarea[required]'));
 
-  // Clear aria-invalid as the user fixes input; validate on blur once edited
+  const subjectInput = form.elements.namedItem('subject');
+  const topics = form.querySelector('.topic-options');
+  if (topics && subjectInput) {
+    topics.hidden = false;
+    topics.addEventListener('click', event => {
+      const choice = event.target.closest('button');
+      if (!choice) return;
+      subjectInput.value = choice.textContent;
+      subjectInput.dispatchEvent(new Event('input', { bubbles: true }));
+      subjectInput.focus();
+    });
+  }
+
+  const isValid = (field) => field.value.trim() !== '' && field.checkValidity();
+
+  function validate(field) {
+    const error = document.getElementById(field.id + '-error');
+    if (isValid(field)) {
+      field.removeAttribute('aria-invalid');
+      error.textContent = '';
+      return;
+    }
+    field.setAttribute('aria-invalid', 'true');
+    const messages = {
+      name: translate('Enter your name.', 'अपना नाम लिखें।'),
+      email: translate('Enter a valid email address.', 'सही ईमेल पता लिखें।'),
+      message: translate('Write a message before sending.', 'भेजने से पहले संदेश लिखें।'),
+    };
+    error.textContent = messages[field.name];
+  }
+
   fields.forEach((field) => {
+    const error = document.createElement('span');
+    error.id = field.id + '-error';
+    error.className = 'field-error';
+    field.setAttribute('aria-describedby', error.id);
+    field.after(error);
     field.addEventListener('blur', () => {
-      if (field.value.trim() !== '') {
-        field.setAttribute('aria-invalid', String(!field.checkValidity()));
-      }
+      if (field.value) validate(field);
     });
     field.addEventListener('input', () => {
-      if (field.getAttribute('aria-invalid') === 'true' && field.checkValidity()) {
-        field.removeAttribute('aria-invalid');
-      }
+      if (field.hasAttribute('aria-invalid')) validate(field);
     });
+  });
+
+  document.addEventListener('portfolio-language', () => {
+    fields.filter(field => field.hasAttribute('aria-invalid')).forEach(validate);
+  });
+
+  form.addEventListener('input', () => {
+    // A previously prepared message must never send stale details.
+    fallbackActions?.replaceChildren();
+    statusEl.replaceChildren();
   });
 
   function setStatus(kind, message) {
@@ -49,34 +93,27 @@ export function initContactForm(profile, audio) {
     const mailLink = document.createElement('a');
     mailLink.className = 'btn btn-secondary btn-sm';
     mailLink.href = mailtoHref;
-    mailLink.textContent = 'Open in Email App';
+    mailLink.textContent = translate('Open in Email App', 'ईमेल ऐप खोलें');
 
     const waLink = document.createElement('a');
     waLink.className = 'btn btn-primary btn-sm';
     waLink.href = waHref;
     waLink.target = '_blank';
     waLink.rel = 'noopener noreferrer';
-    waLink.textContent = 'Send via WhatsApp';
+    waLink.textContent = translate('Send via WhatsApp', 'WhatsApp पर भेजें');
 
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'btn btn-outline btn-sm';
-    copyBtn.textContent = 'Copy Message';
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard
-        ?.writeText(formatted)
-        .then(() => {
-          setStatus('success', '[+] Message payload copied to clipboard.');
-          audio.success();
-        })
-        .catch(() => {});
-    });
+    copyBtn.textContent = translate('Copy Message', 'संदेश कॉपी करें');
+    bindCopy(copyBtn, statusEl.id, formatted, translate('Message copied.', 'संदेश कॉपी हो गया।'), audio);
 
     fallbackActions.replaceChildren(mailLink, waLink, copyBtn);
   }
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (submitBtn?.disabled) return;
     if (fallbackActions) fallbackActions.replaceChildren();
 
     // Honeypot check (checkbox or text)
@@ -88,10 +125,10 @@ export function initContactForm(profile, audio) {
     }
 
     // Native constraint validation + focus first invalid field
-    const firstInvalid = fields.find((f) => !f.checkValidity());
+    const firstInvalid = fields.find((f) => !isValid(f));
     if (firstInvalid) {
-      fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.checkValidity())));
-      setStatus('error', '[!] Please complete all required fields with a valid email address.');
+      fields.forEach(validate);
+      setStatus('error', translate('[!] Please complete all required fields with a valid email address.', 'सभी ज़रूरी फ़ील्ड भरें और सही ईमेल पता दें।'));
       firstInvalid.focus();
       audio.error();
       return;
@@ -109,7 +146,7 @@ export function initContactForm(profile, audio) {
     if (!accessKey) {
       setStatus(
         'info',
-        '[+] Message prepared! Choose WhatsApp, your Email App, or Copy below to dispatch immediately.'
+        translate('[+] Message prepared! Choose WhatsApp, your Email App, or Copy below to dispatch immediately.', 'संदेश तैयार है। WhatsApp, ईमेल या कॉपी चुनें।')
       );
       renderDirectFallback(name, email, subject, message);
       audio.success();
@@ -117,7 +154,7 @@ export function initContactForm(profile, audio) {
     }
 
     if (submitBtn) submitBtn.disabled = true;
-    if (submitLabel) submitLabel.textContent = 'Transmitting...';
+    if (submitLabel) submitLabel.textContent = translate('Transmitting...', 'भेज रहे हैं…');
 
     try {
       // Use FormData (CORS simple request, no OPTIONS preflight) per Web3Forms best practice
@@ -137,7 +174,7 @@ export function initContactForm(profile, audio) {
 
       const result = await response.json();
       if (response.ok && result.success) {
-        setStatus('success', '[+] Transmission delivered! Aryan will respond via email or WhatsApp.');
+        setStatus('success', translate('[+] Transmission delivered! Aryan will respond via email or WhatsApp.', 'संदेश भेज दिया गया।'));
         form.reset();
         fields.forEach((f) => f.removeAttribute('aria-invalid'));
         audio.success();
@@ -147,13 +184,13 @@ export function initContactForm(profile, audio) {
     } catch {
       setStatus(
         'error',
-        '[!] Direct relay unavailable right now. Dispatch instantly via WhatsApp or Email below:'
+        translate('[!] Direct relay unavailable right now. Dispatch instantly via WhatsApp or Email below:', 'संदेश नहीं भेजा जा सका। नीचे WhatsApp या ईमेल चुनें।')
       );
       renderDirectFallback(name, email, subject, message);
       audio.error();
     } finally {
       if (submitBtn) submitBtn.disabled = false;
-      if (submitLabel) submitLabel.textContent = 'Transmit Payload';
+      if (submitLabel) submitLabel.textContent = translate('Send message', 'संदेश भेजें');
     }
   });
 }

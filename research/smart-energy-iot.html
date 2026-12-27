@@ -66,27 +66,28 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=optional">
 
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/components.css">
 </head>
-<body>
+<body id="page-top">
 
-<a href="#paper-main" class="skip-link visually-hidden">Skip to paper content</a>
-<div class="cyber-grid-overlay" aria-hidden="true"></div>
-<div class="vignette-overlay" aria-hidden="true"></div>
+<a href="#paper-main" class="skip-link visually-hidden" data-i18n="paper.skip">Skip to paper content</a>
 
 <header class="site-header">
   <div class="nav-container">
     <a href="../index.html" class="brand-wrapper">
-      <span class="brand-logo" aria-hidden="true">VH</span>
+      <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="m4 6 10 10L4 26M16 25h13"/></svg></span>
       <span class="brand-text">VIPHACKER<span>.100</span></span>
     </a>
 
-    <nav aria-label="Breadcrumb">
-      <a href="../index.html#research" class="btn btn-outline btn-sm">&larr; Back to Portfolio</a>
+    <nav class="paper-nav" aria-label="Breadcrumb">
+      <button type="button" class="hud-toggle-btn" id="lang-toggle" aria-pressed="false">
+        <span id="lang-label">EN</span><span class="visually-hidden" data-i18n="lang.toggle"> language toggle</span>
+      </button>
+      <a href="../index.html#research" class="btn btn-outline btn-sm" data-i18n="paper.back">&larr; Back to Portfolio</a>
     </nav>
   </div>
 </header>
@@ -94,71 +95,63 @@
 <main id="paper-main">
   <section class="section-wrapper" tabindex="-1">
     <div class="container">
-      <div class="section-hud-header">
-        <span class="section-tag purple-tag">[ PEER-REVIEWED PUBLICATION &bull; VB-2026-0013 ]</span>
-        <h1 class="section-title">
-          An AI-Based Occupancy-Aware <span>Smart Energy Management System</span> for Classroom Automation Using Computer Vision and IOT
-        </h1>
-      </div>
-
-      <article class="surface-card research-feature-card">
-        <div class="research-badge-strip">
-          <span class="res-pill purple">PEER-REVIEWED JOURNAL</span>
-          <span class="res-pill cyan">ISSN: 2319-8478</span>
-          <span class="res-pill gold">VOL. 15 | ISSUE 2</span>
-          <span class="res-pill purple">PUBLISHED: 23 APR 2026</span>
-        </div>
-
-        <div class="research-authors">
-          <strong>Authors:</strong> Teena Yadav (Assistant Professor), Anjali Dewda, <strong>Aryan Ahirwar</strong> &bull; SAGE University, Indore
-        </div>
-
-        <div class="research-journal-meta">
-          <div><span class="meta-k">Journal:</span> <span class="j-name">Vindhyan Bloom Research Journal</span> (IT &amp; Business Analytics Section)</div>
-          <div><span class="meta-k">Manuscript ID:</span> <strong>VB-2026-0013</strong> &bull; Indexed on Zenodo &amp; Google Scholar</div>
+      <article class="paper-article">
+        <div class="paper-lead">
           <div>
-            <span class="meta-k">Persistent DOI:</span>
-            <a class="doi-link" href="https://doi.org/10.5281/zenodo.19737528" target="_blank" rel="noopener noreferrer">
-              https://doi.org/10.5281/zenodo.19737528 &nearr;
-            </a>
-          </div>
+            <span class="section-tag" data-i18n="ui.journal">Peer-reviewed journal</span>
+            <h1 class="section-title" lang="en">An AI-Based Occupancy-Aware <span>Smart Energy Management System</span> for Classroom Automation Using Computer Vision and IOT</h1>
+            <p class="research-authors">Teena Yadav (Assistant Professor), Anjali Dewda &amp; <strong>Aryan Ahirwar</strong><br>SAGE University, Indore</p>
+            <p class="journal-source">Vindhyan Bloom Research Journal · 15(2) · 23 Apr 2026<br>ISSN 2319-8478 · VB-2026-0013 · IT &amp; Business Analytics</p>
+            <a class="paper-doi" href="https://doi.org/10.5281/zenodo.19737528" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.19737528 ↗</a>
+        <div class="research-actions">
+          <a class="btn btn-primary" href="https://vindhyanbloom.com/uploads/papers/PUB_18_20260425.pdf" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="research.pdf">Download Official PDF</span>
+          </a>
+          <a class="btn btn-secondary" href="https://vindhyanbloom.com/paper_detail.php?id=VB-2026-0013" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="research.view">View on Vindhyan Bloom</span>
+          </a>
+          <a class="btn btn-outline" href="https://doi.org/10.5281/zenodo.19737528" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="paper.record">Zenodo DOI Record</span>
+          </a>
         </div>
-
-        <h2 class="research-paper-title">Abstract</h2>
-        <p class="research-abstract">
+          </div>
+          <img class="classroom-art" src="../assets/classroom.webp" width="1254" height="1254" alt="Lights over occupied desks in a classroom" data-hi-alt="कक्षा में केवल विद्यार्थियों वाली कतार में रोशनी है।">
+        </div>
+        <div class="paper-summary">
+        <h2 class="research-paper-title" data-i18n="paper.abstract">Abstract</h2>
+        <p class="research-abstract" data-i18n="paper.body">
           Educational campuses routinely experience avoidable electricity waste when lighting, fans, and HVAC appliances remain energized across unoccupied or partially occupied classrooms. This research proposes and evaluates an occupancy-aware smart energy management system combining real-time edge computer vision with IoT microcontroller relay actuation. By continuously estimating human presence and zone density locally rather than relying solely on brittle motion timers, the system orchestrates classroom electrical loads dynamically—significantly lowering energy consumption while preserving student comfort and operational reliability.
         </p>
 
-        <h2 class="research-paper-title">Architecture Highlights</h2>
+        <h2 class="research-paper-title" data-i18n="paper.arch">How the system works</h2>
         <div class="training-showcase">
           <div class="surface-card train-card">
-            <h3>01. Edge Computer Vision</h3>
-            <p>Real-time occupancy estimation from classroom feeds detects stationary and active occupants, overcoming passive infrared (PIR) sensor blind spots.</p>
+            <h3 data-i18n="paper.edge">01. Detect occupancy</h3>
+            <p data-i18n="paper.edgeBody">Real-time occupancy estimation from classroom feeds detects stationary and active occupants, overcoming passive infrared (PIR) sensor blind spots.</p>
           </div>
           <div class="surface-card train-card">
-            <h3>02. IoT Relay Automation</h3>
-            <p>Microcontroller-driven relay modules translate zone-level occupancy decisions into safe, automated switching for lighting and ventilation circuits.</p>
+            <h3 data-i18n="paper.iot">02. Control each zone</h3>
+            <p data-i18n="paper.iotBody">Microcontroller-driven relay modules translate zone-level occupancy decisions into safe, automated switching for lighting and ventilation circuits.</p>
           </div>
           <div class="surface-card train-card">
-            <h3>03. Sustainable Campus Impact</h3>
-            <p>Reduces idle power drain between lecture periods and scales affordably across Indian university classrooms using commodity edge hardware.</p>
+            <h3 data-i18n="paper.impact">03. Reduce idle power</h3>
+            <p data-i18n="paper.impactBody">Reduces idle power drain between lecture periods and scales affordably across Indian university classrooms using commodity edge hardware.</p>
           </div>
         </div>
 
-        <div class="research-actions">
-          <a class="btn btn-primary" href="https://vindhyanbloom.com/uploads/papers/PUB_18_20260425.pdf" target="_blank" rel="noopener noreferrer">
-            Download Official PDF
-          </a>
-          <a class="btn btn-secondary" href="https://vindhyanbloom.com/paper_detail.php?id=VB-2026-0013" target="_blank" rel="noopener noreferrer">
-            View on Vindhyan Bloom
-          </a>
-          <a class="btn btn-outline" href="https://doi.org/10.5281/zenodo.19737528" target="_blank" rel="noopener noreferrer">
-            Zenodo DOI Record
-          </a>
-          <button type="button" class="btn btn-research btn-sm" id="copy-bibtex-btn">Copy BibTeX</button>
-          <button type="button" class="btn btn-outline btn-sm" id="copy-apa-btn">Copy APA</button>
         </div>
-        <div id="citation-status" class="inline-status" role="status" aria-live="polite"></div>
+
+        <div class="citation-panel">
+          <h2 class="research-paper-title" data-i18n="paper.cite">Cite this paper</h2>
+          <p id="citation-preview" lang="en"></p>
+          <div class="research-actions">
+          <button type="button" class="btn btn-research btn-sm" id="copy-bibtex-btn" data-i18n="research.bib">Copy BibTeX</button>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-apa-btn" data-i18n="research.apa">Copy APA</button>
+          <button type="button" class="btn btn-outline btn-sm" id="export-bibtex" data-i18n="paper.export" hidden>Download BibTeX</button>
+          <button type="button" class="btn btn-outline btn-sm" id="print-paper" data-i18n="paper.print" hidden>Print</button>
+          </div>
+          <div id="citation-status" class="inline-status" role="status" aria-live="polite"></div>
+        </div>
       </article>
     </div>
   </section>
@@ -168,20 +161,22 @@
   <div class="container">
     <div class="footer-content">
       <div class="footer-brand">
-        <div class="name">VIPHACKER.100 &bull; Aryan Ahirwar</div>
+        <a class="footer-home" href="#page-top"><span aria-hidden="true">&gt;_</span> VIPHACKER.100</a>
         <div class="footer-links">
-          <a href="../index.html">Portfolio Home</a>
+          <a href="../index.html" data-i18n="ui.portfolio">Portfolio Home</a>
           <a href="../.well-known/security.txt">security.txt</a>
           <a href="../llms.txt">llms.txt</a>
         </div>
       </div>
       <div class="footer-meta">
+        <a class="footer-top" href="#page-top" data-i18n="footer.top">Back to top ↑</a>
         <div>&copy; <span id="year-span">2026</span> Aryan Ahirwar. SAGE University, Indore.</div>
       </div>
     </div>
   </div>
 </footer>
 
+<script type="application/json" id="profile-data">{"bibtex":"@article{yadav2026occupancy,\n  title     = {An AI-Based Occupancy-Aware Smart Energy Management System for Classroom Automation Using Computer Vision and IOT},\n  author    = {Yadav, Teena and Dewda, Anjali and Ahirwar, Aryan},\n  journal   = {Vindhyan Bloom Research Journal},\n  volume    = {15},\n  number    = {2},\n  year      = {2026},\n  month     = apr,\n  issn      = {2319-8478},\n  doi       = {10.5281/zenodo.19737528},\n  url       = {https://vindhyanbloom.com/paper_detail.php?id=VB-2026-0013}\n}","apa":"Yadav, T., Dewda, A., & Ahirwar, A. (2026). An AI-Based Occupancy-Aware Smart Energy Management System for Classroom Automation Using Computer Vision and IOT. Vindhyan Bloom Research Journal, 15(2). https://doi.org/10.5281/zenodo.19737528"}</script>
 <script type="module" src="../js/research-page.js"></script>
 </body>
 </html>

@@ -1,3 +1,5 @@
+import { readPreference, savePreference } from './preferences.js';
+
 /**
  * Lazy-loaded Three.js r187 ES module holographic cyber-globe.
  * Features:
@@ -14,12 +16,11 @@ const STORAGE_KEY = 'vh_webgl_enabled';
 export function initWebGLController() {
   const container = document.getElementById('webgl-container');
   const toggleBtn = document.getElementById('webgl-toggle');
-  const toggleLabel = document.getElementById('webgl-label');
   if (!container) return;
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const savedPref = localStorage.getItem(STORAGE_KEY);
-  let enabled = savedPref === null ? !reducedMotionQuery.matches : savedPref === 'true';
+  const savedPref = readPreference(STORAGE_KEY);
+  let enabled = savedPref === 'true';
 
   let sceneApi = null;
   let loading = false;
@@ -27,21 +28,34 @@ export function initWebGLController() {
   function syncButton() {
     if (!toggleBtn) return;
     toggleBtn.setAttribute('aria-pressed', String(enabled));
-    if (toggleLabel) toggleLabel.textContent = enabled ? '3D: ON' : '3D: OFF';
+    container.classList.toggle('webgl-paused', !enabled);
   }
 
   async function mountScene() {
     if (sceneApi || loading) return;
     loading = true;
     try {
+      // Preload only on demand. An integrity failure must not trigger a retry without SRI.
+      await new Promise((resolve, reject) => {
+        const link = document.createElement('link');
+        if (!link.relList.supports('modulepreload')) return reject();
+        link.rel = 'modulepreload';
+        link.href = THREE_CDN_URL;
+        link.integrity = 'sha384-9bdc/m98xZLhaPIxVG2gNC2aYWzhRmURsrQYkzArHqsLSVeeqWmrumq2FsPRnJEB';
+        link.crossOrigin = 'anonymous';
+        link.referrerPolicy = 'no-referrer';
+        link.onload = resolve;
+        link.onerror = reject;
+        document.head.append(link);
+      });
       const THREE = await import(THREE_CDN_URL);
       sceneApi = createCyberGlobe(THREE, container, reducedMotionQuery);
       if (!enabled) {
         sceneApi.setPaused(true);
       }
     } catch {
-      // WebGL or CDN unavailable: keep CSS grid atmosphere cleanly without errors.
-      container.classList.add('webgl-paused');
+      // Keep the local illustration if WebGL or the CDN is unavailable.
+      savePreference(STORAGE_KEY, 'false');
       enabled = false;
       syncButton();
     } finally {
@@ -54,17 +68,15 @@ export function initWebGLController() {
   if (toggleBtn) {
     toggleBtn.addEventListener('click', async () => {
       enabled = !enabled;
-      localStorage.setItem(STORAGE_KEY, String(enabled));
+      savePreference(STORAGE_KEY, String(enabled));
       syncButton();
       if (enabled) {
-        container.classList.remove('webgl-paused');
         if (!sceneApi) {
           await mountScene();
         } else {
           sceneApi.setPaused(false);
         }
       } else {
-        container.classList.add('webgl-paused');
         if (sceneApi) sceneApi.setPaused(true);
       }
     });
@@ -72,11 +84,7 @@ export function initWebGLController() {
 
   // Defer WebGL download & compile until browser is idle after first paint
   const scheduleMount = () => {
-    if (!enabled) {
-      container.classList.add('webgl-paused');
-      return;
-    }
-    mountScene();
+    if (enabled) mountScene();
   };
 
   if ('requestIdleCallback' in window) {
@@ -91,7 +99,7 @@ function createCyberGlobe(THREE, container, reducedMotionQuery) {
   const lowCores = (navigator.hardwareConcurrency || 4) <= 4;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
   camera.position.z = 28;
 
   const renderer = new THREE.WebGLRenderer({
@@ -100,21 +108,12 @@ function createCyberGlobe(THREE, container, reducedMotionQuery) {
     powerPreference: 'default',
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompact ? 1.5 : 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.domElement.setAttribute('aria-hidden', 'true');
   container.replaceChildren(renderer.domElement);
 
   const coreGroup = new THREE.Group();
   scene.add(coreGroup);
-
-  function updateCorePosition() {
-    if (window.innerWidth > 1100) {
-      coreGroup.position.set(7.5, 0, 0);
-    } else {
-      coreGroup.position.set(0, 2, -4);
-    }
-  }
-  updateCorePosition();
 
   // 1. Holographic Wireframe Sphere
   const sphereGeo = new THREE.IcosahedronGeometry(9, isCompact ? 2 : 3);
@@ -235,7 +234,7 @@ function createCyberGlobe(THREE, container, reducedMotionQuery) {
     }
   });
 
-  window.addEventListener('pointerdown', (e) => {
+  container.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     if (e.target.closest(INTERACTIVE_SELECTOR)) return;
     isDragging = true;
@@ -252,20 +251,22 @@ function createCyberGlobe(THREE, container, reducedMotionQuery) {
 
   // Resize handler (debounced via rAF)
   let resizeRaf = 0;
-  window.addEventListener('resize', () => {
+  const resizeObserver = new ResizeObserver(() => {
     if (resizeRaf) return;
     resizeRaf = requestAnimationFrame(() => {
       resizeRaf = 0;
-      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.aspect = container.clientWidth / container.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 900 ? 1.5 : 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      updateCorePosition();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+
       if (paused || reducedMotionQuery.matches) {
         renderer.render(scene, camera);
       }
     });
   });
+
+  resizeObserver.observe(container);
 
   // WebGL context loss safety
   renderer.domElement.addEventListener('webglcontextlost', (event) => {
@@ -277,12 +278,13 @@ function createCyberGlobe(THREE, container, reducedMotionQuery) {
   });
 
   let paused = false;
+  let visible = true;
   let rafId = 0;
   let lastTime = performance.now();
 
   function renderFrame(now) {
     rafId = 0;
-    if (paused || document.hidden) return;
+    if (paused || !visible || document.hidden) return;
 
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
@@ -314,7 +316,7 @@ function createCyberGlobe(THREE, container, reducedMotionQuery) {
   }
 
   function startLoop() {
-    if (rafId || paused || document.hidden) return;
+    if (rafId || paused || !visible || document.hidden) return;
     lastTime = performance.now();
     if (reducedMotionQuery.matches) {
       renderer.render(scene, camera);
@@ -329,6 +331,12 @@ function createCyberGlobe(THREE, container, reducedMotionQuery) {
       rafId = 0;
     }
   }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) startLoop();
+    else stopLoop();
+  }).observe(container);
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {

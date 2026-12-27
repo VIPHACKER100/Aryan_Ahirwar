@@ -1,43 +1,22 @@
-const BIBTEX = `@article{yadav2026occupancy,
-  title     = {An AI-Based Occupancy-Aware Smart Energy Management System for Classroom Automation Using Computer Vision and IOT},
-  author    = {Yadav, Teena and Dewda, Anjali and Ahirwar, Aryan},
-  journal   = {Vindhyan Bloom Research Journal},
-  volume    = {15},
-  number    = {2},
-  year      = {2026},
-  month     = apr,
-  issn      = {2319-8478},
-  doi       = {10.5281/zenodo.19737528},
-  url       = {https://vindhyanbloom.com/paper_detail.php?id=VB-2026-0013}
-}`;
+import { initI18n } from './i18n.js';
+import { bindCitations } from './clipboard.js';
 
-const APA =
-  'Yadav, T., Dewda, A., & Ahirwar, A. (2026). An AI-Based Occupancy-Aware Smart Energy Management System for Classroom Automation Using Computer Vision and IOT. Vindhyan Bloom Research Journal, 15(2). https://doi.org/10.5281/zenodo.19737528';
+const citations = JSON.parse(document.getElementById('profile-data').textContent);
+bindCitations(citations);
+initI18n();
+document.getElementById('citation-preview').textContent = citations.apa;
 
-const status = document.getElementById('citation-status');
-let timer = 0;
+const download = document.getElementById('export-bibtex');
+download.hidden = false;
+download.addEventListener('click', () => {
+  const file = new Blob([citations.bibtex + '\n'], { type: 'application/x-bibtex;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'smart-energy-iot.bib';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
 
-function bindCopy(id, payload, message) {
-  const btn = document.getElementById(id);
-  if (!btn || !status) return;
-  btn.addEventListener('click', () => {
-    navigator.clipboard
-      ?.writeText(payload)
-      .then(() => {
-        status.textContent = message;
-        clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          status.textContent = '';
-        }, 3200);
-      })
-      .catch(() => {
-        status.textContent = '[!] Clipboard unavailable in this browser context.';
-      });
-  });
-}
-
-bindCopy('copy-bibtex-btn', BIBTEX, '[+] BibTeX citation copied to clipboard!');
-bindCopy('copy-apa-btn', APA, '[+] APA citation copied to clipboard!');
-
-const yearSpan = document.getElementById('year-span');
-if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
+const print = document.getElementById('print-paper');
+print.hidden = false;
+print.addEventListener('click', () => window.print());

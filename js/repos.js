@@ -1,14 +1,14 @@
-import { initTiltCards } from './tilt.js';
+import { readPreference, savePreference } from './preferences.js';
+import { translate } from './i18n.js';
 
 /**
- * Safe, Zero-XSS GitHub Repositories Command Deck:
+ * GitHub repository cards:
  * - Zero innerHTML: builds every card strictly via DOM nodes & textContent
  * - Validates https:// URLs before assigning href
  * - Unified category resolution between filter & badge
  * - 30-minute localStorage TTL cache + AbortSignal.timeout(6000)
- * - Immediate curated snapshot render (0 CLS), then seamless live hydration
+ * - Immediate curated snapshot, then live updates
  */
-const CACHE_KEY = 'vh_github_cache_v2';
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const INITIAL_VISIBLE_LIMIT = 9;
 
@@ -54,6 +54,7 @@ export function initReposDeck(profile) {
   if (!container) return;
 
   const { blockList, featuredOrder, descriptions, categoryMap, fallback } = profile.repos;
+  const cacheKey = `vh_github_cache_v3_${profile.identity.githubUser}`;
   const blockSet = new Set(blockList);
   const featuredRank = new Map(featuredOrder.map((name, idx) => [name, idx]));
 
@@ -62,6 +63,49 @@ export function initReposDeck(profile) {
   let currentSearch = '';
   let currentSort = 'featured';
   let showAll = false;
+
+  const switcher = document.querySelector('.view-switch');
+  const dialog = document.getElementById('project-dialog');
+  function setLayout(layout) {
+    container.classList.toggle('list-view', layout === 'list');
+    for (const button of switcher.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.view === layout));
+    }
+  }
+  setLayout(readPreference('vh_projects_layout') === 'list' ? 'list' : 'grid');
+  switcher.hidden = false;
+  switcher.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    setLayout(button.dataset.view);
+    savePreference('vh_projects_layout', button.dataset.view);
+  });
+
+  function preview(repo, description, url) {
+    dialog.querySelector('#project-name').textContent = repo.name;
+    dialog.querySelector('#project-description').textContent = description;
+    dialog.querySelector('#project-source').href = url;
+    const facts = dialog.querySelector('dl');
+    facts.replaceChildren();
+    const updated = Date.parse(repo.updated_at);
+    const entries = [
+      [translate('Language', 'भाषा'), repo.language],
+      [translate('Stars', 'स्टार'), repo.stargazers_count],
+      [translate('Forks', 'फ़ोर्क'), repo.forks_count],
+      [translate('Last update', 'आखिरी अपडेट'), Number.isFinite(updated)
+        ? new Date(updated).toLocaleDateString(document.documentElement.lang, { dateStyle: 'medium' })
+        : null],
+    ];
+    for (const [key, value] of entries) {
+      if (value == null) continue;
+      const label = document.createElement('dt');
+      const detail = document.createElement('dd');
+      label.textContent = key;
+      detail.textContent = String(value);
+      facts.append(label, detail);
+    }
+    dialog.showModal();
+  }
 
   // Single unified category resolver used by BOTH filtering and badge rendering
   function getRepoCategory(repo) {
@@ -74,8 +118,19 @@ export function initReposDeck(profile) {
     return 'tools';
   }
 
+  let lastStatus;
   function setStatusText(prefix, highlightText, highlightColor, suffix) {
     if (!syncStatus) return;
+    lastStatus = [prefix, highlightText, highlightColor, suffix];
+    if (document.documentElement.lang === 'hi') {
+      const labels = {
+        'CURATED SNAPSHOT': ['चुनिंदा प्रोजेक्ट', 'GitHub से आँकड़े लाए जा रहे हैं…'],
+        'CACHED LIVE SYNC': ['सहेजी गई सूची', `${currentRepoList.length} प्रोजेक्ट`],
+        'LIVE SYNC ACTIVE': ['GitHub से अपडेट', `${currentRepoList.length} प्रोजेक्ट`],
+        'OFFLINE SNAPSHOT': ['ऑफ़लाइन सूची', 'GitHub से संपर्क नहीं हो सका।'],
+      };
+      [highlightText, suffix] = labels[highlightText];
+    }
     const badge = document.createElement('span');
     badge.style.color = highlightColor;
     badge.textContent = highlightText;
@@ -100,7 +155,7 @@ export function initReposDeck(profile) {
       : `https://github.com/${profile.identity.githubUser}`;
 
     const card = document.createElement('article');
-    card.className = 'surface-card tilt-card repo-card';
+    card.className = 'surface-card repo-card';
     card.dataset.category = category;
 
     // Top block
@@ -130,7 +185,7 @@ export function initReposDeck(profile) {
     if (isFeatured && !repo.fork) {
       const fBadge = document.createElement('span');
       fBadge.className = 'repo-badge featured-badge';
-      fBadge.textContent = 'FLAGSHIP';
+      fBadge.textContent = translate('Featured', 'प्रमुख');
       title.appendChild(fBadge);
     } else if (repo.fork) {
       const forkBadge = document.createElement('span');
@@ -165,6 +220,7 @@ export function initReposDeck(profile) {
     const descEl = document.createElement('p');
     descEl.className = 'repo-desc';
     descEl.textContent = desc;
+    descEl.lang = 'en';
 
     top.append(header, descEl);
 
@@ -174,7 +230,7 @@ export function initReposDeck(profile) {
 
     const tags = document.createElement('div');
     tags.className = 'repo-tags';
-    [lang, category.toUpperCase(), 'VIPHACKER.100'].forEach((tagText) => {
+    [lang, category.toUpperCase()].forEach((tagText) => {
       const tag = document.createElement('span');
       tag.className = 'repo-tag';
       tag.textContent = tagText;
@@ -191,7 +247,7 @@ export function initReposDeck(profile) {
     link.rel = 'noopener noreferrer';
 
     const linkText = document.createElement('span');
-    linkText.textContent = 'Access Source';
+    linkText.textContent = translate('View on GitHub', 'सोर्स कोड देखें');
     const srContext = document.createElement('span');
     srContext.className = 'visually-hidden';
     srContext.textContent = ` for ${repo.name} on GitHub`;
@@ -204,13 +260,20 @@ export function initReposDeck(profile) {
       ])
     );
 
-    linksRow.appendChild(link);
+    const details = document.createElement('button');
+    details.className = 'preview-project';
+    details.type = 'button';
+    details.setAttribute('aria-haspopup', 'dialog');
+    details.setAttribute('aria-label', translate(`Details for ${repo.name}`, `${repo.name} का विवरण`));
+    details.textContent = translate('Details', 'विवरण');
+    details.addEventListener('click', () => preview(repo, desc, safeUrl));
+    linksRow.append(details, link);
     bottom.append(tags, linksRow);
     card.append(top, bottom);
     return card;
   }
 
-  function renderRepos(announceCount = false) {
+  function renderRepos() {
     const query = currentSearch.trim().toLowerCase();
     const filtered = currentRepoList.filter((repo) => {
       if (currentFilter !== 'all' && getRepoCategory(repo) !== currentFilter) {
@@ -226,7 +289,7 @@ export function initReposDeck(profile) {
       );
     });
 
-    const sorted = filtered.toSorted((a, b) => {
+    const sorted = filtered.sort((a, b) => {
       if (currentSort === 'stars') {
         return (b.stargazers_count || 0) - (a.stargazers_count || 0);
       }
@@ -254,18 +317,34 @@ export function initReposDeck(profile) {
       heading.style.fontFamily = 'var(--font-mono)';
       heading.style.fontSize = '15px';
       heading.style.marginBottom = '8px';
-      heading.textContent = '[!] No matching security modules found';
+      heading.textContent = translate('No matching projects', 'कोई प्रोजेक्ट नहीं मिला।');
 
       const hint = document.createElement('div');
       hint.style.color = 'var(--text-dim)';
       hint.style.fontSize = '14px';
-      hint.textContent = 'Try clearing your search query or switching categories.';
+      hint.textContent = translate('Try clearing your search query or switching categories.', 'खोज हटाएँ या दूसरी श्रेणी चुनें।');
 
       emptyCard.append(heading, hint);
+      if (query || currentFilter !== 'all') {
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'btn btn-outline reset-search';
+        reset.textContent = translate('Clear search and filters', 'खोज और फ़िल्टर हटाएँ');
+        reset.addEventListener('click', () => {
+          currentSearch = '';
+          currentFilter = 'all';
+          showAll = false;
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === 'all')));
+          renderRepos();
+          searchInput?.focus();
+        });
+        emptyCard.append(reset);
+      }
       container.replaceChildren(emptyCard);
       if (showMoreWrap) showMoreWrap.hidden = true;
-      if (announceCount && resultsLive) {
-        resultsLive.textContent = '0 repositories matched your filter.';
+      if (resultsLive) {
+        resultsLive.textContent = translate('0 repositories matched your filter.', 'कोई प्रोजेक्ट नहीं मिला।');
       }
       return;
     }
@@ -280,16 +359,15 @@ export function initReposDeck(profile) {
       showMoreWrap.hidden = !hasMore;
       if (hasMore) {
         showMoreBtn.textContent = showAll
-          ? `Show Flagship View (${INITIAL_VISIBLE_LIMIT})`
-          : `Show All ${sorted.length} Modules`;
+          ? translate(`Show fewer projects`, `विशेष प्रोजेक्ट दिखाएँ (${INITIAL_VISIBLE_LIMIT})`)
+          : translate(`Show all ${sorted.length} projects`, `सभी ${sorted.length} प्रोजेक्ट दिखाएँ`);
       }
     }
 
-    if (announceCount && resultsLive) {
-      resultsLive.textContent = `Showing ${visible.length} of ${sorted.length} repositories.`;
+    if (resultsLive) {
+      resultsLive.textContent = translate(`${visible.length} of ${sorted.length} projects`, `${sorted.length} में से ${visible.length} प्रोजेक्ट दिख रहे हैं।`);
     }
 
-    initTiltCards(container);
   }
 
   function applyTelemetryStats(userData, repoList) {
@@ -302,12 +380,17 @@ export function initReposDeck(profile) {
       elRepos.textContent = userData?.public_repos != null ? String(userData.public_repos) : `${repoList.length}+`;
     }
     if (elStars) {
-      elStars.textContent = totalStars > 0 ? String(totalStars) : '8+';
+      elStars.textContent = String(totalStars);
     }
     if (elFollowers) {
-      elFollowers.textContent = userData?.followers != null ? String(userData.followers) : '15+';
+      elFollowers.textContent = userData?.followers != null ? String(userData.followers) : '—';
     }
   }
+
+  document.addEventListener('portfolio-language', () => {
+    renderRepos();
+    if (lastStatus) setStatusText(...lastStatus);
+  });
 
   // Controls binding
   filterBtns.forEach((btn) => {
@@ -316,45 +399,45 @@ export function initReposDeck(profile) {
       btn.setAttribute('aria-pressed', 'true');
       currentFilter = btn.getAttribute('data-filter') || 'all';
       showAll = false;
-      renderRepos(true);
+      renderRepos();
     });
   });
 
   if (searchInput) {
     searchInput.addEventListener('input', (event) => {
       currentSearch = event.target.value;
-      renderRepos(true);
+      renderRepos();
     });
   }
 
   if (sortSelect) {
     sortSelect.addEventListener('change', (event) => {
       currentSort = event.target.value;
-      renderRepos(true);
+      renderRepos();
     });
   }
 
   if (showMoreBtn) {
     showMoreBtn.addEventListener('click', () => {
       showAll = !showAll;
-      renderRepos(true);
+      renderRepos();
     });
   }
 
-  // Render curated flagship snapshot immediately for 0.00 CLS
+  // Show the bundled catalog before any network requests.
   applyTelemetryStats(null, currentRepoList);
-  renderRepos(false);
+  renderRepos();
   setStatusText('[*]', 'CURATED SNAPSHOT', 'var(--cyber-cyan)', 'Syncing live GitHub metrics...');
 
   // Check fresh localStorage cache first
   try {
-    const cachedRaw = localStorage.getItem(CACHE_KEY);
+    const cachedRaw = localStorage.getItem(cacheKey);
     if (cachedRaw) {
       const cached = JSON.parse(cachedRaw);
       if (Date.now() - cached.savedAt < CACHE_TTL_MS && Array.isArray(cached.repos)) {
-        currentRepoList = cached.repos;
+        currentRepoList = cached.repos.filter(repo => !blockSet.has(repo.name));
         applyTelemetryStats(cached.user, currentRepoList);
-        renderRepos(false);
+        renderRepos();
         setStatusText(
           '[+]',
           'CACHED LIVE SYNC',
@@ -379,11 +462,25 @@ export function initReposDeck(profile) {
     return res.json();
   };
 
+  async function fetchRepositories() {
+    const repos = new Map();
+    for (let page = 1; ; page++) {
+      const batch = await fetchJson(
+        `https://api.github.com/users/${user}/repos?per_page=100&sort=updated&page=${page}`
+      );
+      if (!Array.isArray(batch)) return null;
+      const previousSize = repos.size;
+      for (const repo of batch) repos.set(repo.name, repo);
+      if (batch.length < 100) return [...repos.values()];
+      if (repos.size === previousSize) return null;
+    }
+  }
+
   Promise.all([
     fetchJson(`https://api.github.com/users/${user}`).catch(() => null),
-    fetchJson(`https://api.github.com/users/${user}/repos?per_page=100&sort=updated`).catch(() => null),
+    fetchRepositories().catch(() => null),
   ]).then(([userData, repoData]) => {
-    if (Array.isArray(repoData) && repoData.length > 0) {
+    if (Array.isArray(repoData)) {
       const cleaned = repoData
         .filter((r) => !blockSet.has(r.name))
         .map((r) => ({
@@ -399,7 +496,7 @@ export function initReposDeck(profile) {
 
       currentRepoList = cleaned;
       applyTelemetryStats(userData, currentRepoList);
-      renderRepos(false);
+      renderRepos();
       setStatusText(
         '[+]',
         'LIVE SYNC ACTIVE',
@@ -409,7 +506,7 @@ export function initReposDeck(profile) {
 
       try {
         localStorage.setItem(
-          CACHE_KEY,
+          cacheKey,
           JSON.stringify({ savedAt: Date.now(), user: userData, repos: cleaned })
         );
       } catch {

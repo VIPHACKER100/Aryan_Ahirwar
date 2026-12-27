@@ -1,12 +1,14 @@
+import { translate } from './i18n.js';
 /**
  * Modern Navigation Suite:
  * 1. Native modal <dialog> swipe navigation drawer with scroll-snap + fallbacks
- * 2. Modern CSS scrollspy (scroll-target-group / :target-current) + IntersectionObserver fallback
+ * 2. Single active section shared by navigation and the mobile drawer
  * 3. Compositor-only scroll-progress scaleX fallback when animation-timeline is unsupported
  */
 export function initNavigation() {
   initSwipeDrawer();
   initScrollspy();
+  initFAQ();
   initScrollProgressFallback();
 }
 
@@ -20,58 +22,36 @@ function initSwipeDrawer() {
   const closeBtn = document.getElementById('drawer-close');
   if (!scroller || !sheet) return;
 
-  let canCloseOnExit = false;
+  // Move the existing controls so their state and listeners survive resizing.
+  const settings = document.createElement('div');
+  settings.className = 'drawer-settings';
+  sheet.querySelector('.Drawer-footer').prepend(settings);
+  const controls = document.querySelectorAll('.nav-actions .hud-toggle-btn');
+  const narrow = matchMedia('(max-width: 540px)');
+  function placeControls() {
+    if (narrow.matches) settings.append(...controls);
+    else openBtn.parentElement.prepend(...controls);
+  }
+  narrow.addEventListener('change', placeControls);
+  placeControls();
 
-  async function openDrawer() {
-    canCloseOnExit = false;
+  function openDrawer() {
     drawer.showModal();
-
-    if (!CSS.supports('scroll-initial-target', 'nearest')) {
-      scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
-    }
-
-    // Wait two frames so initial off-screen snap commits before sliding open
-    await new Promise((resolve) =>
-      requestAnimationFrame(() => requestAnimationFrame(resolve))
-    );
-
-    if (drawer.open) {
-      scroller.scrollTo({ left: 0, behavior: 'auto' });
-    }
+    openBtn.setAttribute('aria-expanded', 'true');
+    scroller.scrollTo({ left: 0, behavior: 'instant' });
   }
 
   function closeDrawer() {
-    if (!drawer.open) return;
-    canCloseOnExit = true;
-    scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+    drawer.close();
   }
 
-  function onDrawerOpened() {
-    if (!drawer.open) return;
-    canCloseOnExit = true;
-    openBtn.setAttribute('aria-expanded', 'true');
-  }
-
-  function onDrawerClosed() {
-    canCloseOnExit = false;
-    if (drawer.open) drawer.close();
+  drawer.addEventListener('close', () => {
     openBtn.setAttribute('aria-expanded', 'false');
-  }
-
-  const visibleThreshold = 0.01;
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const entry = entries.at(-1);
-      if (!entry || !drawer.open) return;
-      if (entry.intersectionRatio >= 0.99) {
-        onDrawerOpened();
-      } else if (canCloseOnExit && entry.intersectionRatio < visibleThreshold) {
-        onDrawerClosed();
-      }
-    },
-    { root: drawer, threshold: [visibleThreshold, 0.99] }
-  );
-  observer.observe(sheet);
+  });
+  // Native Escape and explicit close work independently of swipe geometry.
+  scroller.addEventListener('scroll', () => {
+    if (drawer.open && scroller.scrollLeft >= sheet.offsetWidth - 1) closeDrawer();
+  }, { passive: true });
 
   openBtn.addEventListener('click', openDrawer);
   if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
@@ -79,14 +59,6 @@ function initSwipeDrawer() {
   // Light-dismiss when tapping outside the sheet (without using closedby="any")
   drawer.addEventListener('click', (event) => {
     if (!sheet.contains(event.target)) {
-      closeDrawer();
-    }
-  });
-
-  // Escape slides the drawer out smoothly when cancelable
-  drawer.addEventListener('cancel', (event) => {
-    if (event.cancelable) {
-      event.preventDefault();
       closeDrawer();
     }
   });
@@ -113,43 +85,36 @@ function initSwipeDrawer() {
 }
 
 function initScrollspy() {
-  const nav = document.getElementById('primary-nav');
-  if (!nav) return;
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const links = document.querySelectorAll('#primary-nav a, .header-contact, .Drawer-links a[href^="#"]');
+  let active;
+  let scheduled = false;
 
-  const navLinks = nav.querySelectorAll('a[href^="#"]');
-  if (!navLinks.length) return;
-
-  if (CSS.supports('scroll-target-group: auto')) {
-    const syncAriaCurrent = () => {
-      const currentLink = nav.querySelector('a:target-current');
-      navLinks.forEach((link) => {
-        link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
-      });
-    };
-
-    syncAriaCurrent();
-    document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
-    return;
+  function update() {
+    scheduled = false;
+    const marker = Math.max(96, window.innerHeight * 0.24);
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top > marker) break;
+      current = section;
+    }
+    if (!current || current === active) return;
+    active = current;
+    for (const link of links) {
+      if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
   }
 
-  // Fallback for browsers without scroll-target-group: IntersectionObserver
-  const sections = document.querySelectorAll('main > section[id]');
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach((link) => {
-          const isActive = link.getAttribute('href') === `#${id}`;
-          link.classList.toggle('target-current', isActive);
-          link.setAttribute('aria-current', String(isActive));
-        });
-      });
-    },
-    { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
-  );
-
-  sections.forEach((section) => observer.observe(section));
+  function schedule() {
+    if (!scheduled) requestAnimationFrame(update);
+    scheduled = true;
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  const observer = new ResizeObserver(schedule);
+  sections.forEach(section => observer.observe(section));
+  update();
 }
 
 function initScrollProgressFallback() {
@@ -174,4 +139,24 @@ function initScrollProgressFallback() {
     { passive: true }
   );
   update();
+}
+
+function initFAQ() {
+  const toggle = document.getElementById('faq-toggle');
+  const entries = [...document.querySelectorAll('.faq-item')];
+  if (!toggle || !entries.length) return;
+  function sync() {
+    toggle.textContent = entries.every(item => item.open)
+      ? translate('Collapse all −', 'सभी बंद करें −')
+      : translate('Expand all +', 'सभी खोलें +');
+  }
+  toggle.addEventListener('click', () => {
+    const expand = !entries.every(item => item.open);
+    entries.forEach(item => { item.open = expand; });
+    sync();
+  });
+  entries.forEach(item => item.addEventListener('toggle', sync));
+  document.addEventListener('portfolio-language', sync);
+  sync();
+  toggle.hidden = false;
 }

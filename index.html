@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="software">
 <head>
 <meta charset="UTF-8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://api.web3forms.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'self' https://api.web3forms.com;">
@@ -217,10 +219,11 @@
 <!-- Validated Google Fonts (Space Grotesk max weight is 700; Inter + Noto Sans Devanagari for readable prose & Hindi) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=optional">
 
-<!-- Non-blocking SRI-verified preload for pinned Three.js r187 ES module -->
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js" integrity="sha384-9bdc/m98xZLhaPIxVG2gNC2aYWzhRmURsrQYkzArHqsLSVeeqWmrumq2FsPRnJEB" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+
+<link rel="preload" href="./assets/identity.webp" as="image" fetchpriority="high">
 
 <!-- Modular Stylesheets -->
 <link rel="stylesheet" href="./css/tokens.css">
@@ -228,15 +231,10 @@
 <link rel="stylesheet" href="./css/components.css">
 <link rel="stylesheet" href="./css/drawer.css">
 </head>
-<body>
+<body id="page-top">
 
-<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<a href="#main-content" class="skip-link visually-hidden" data-i18n="skip">Skip to main content</a>
 
-<!-- Background 3D WebGL Canvas & Atmospheric Layers -->
-<div id="webgl-container" aria-hidden="true"></div>
-<div class="cyber-grid-overlay" aria-hidden="true"></div>
-<div class="scanlines-overlay" aria-hidden="true"></div>
-<div class="vignette-overlay" aria-hidden="true"></div>
 <div id="scroll-progress" aria-hidden="true"></div>
 
 <!-- ==========================================================================
@@ -246,42 +244,27 @@
   <div class="nav-container">
     <div class="brand-cluster">
       <a href="#hero" class="brand-wrapper">
-        <span class="brand-logo" aria-hidden="true">VH</span>
+        <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="m4 6 10 10L4 26M16 25h13"/></svg></span>
         <span class="brand-text">VIPHACKER<span>.100</span></span>
       </a>
-      <span class="brand-status" aria-hidden="true">
-        <span class="status-dot"></span>
-        <span>OPERATIONAL</span>
-      </span>
     </div>
 
-    <nav id="primary-nav" aria-label="Primary">
+    <nav id="primary-nav" aria-label="Primary" data-hi-label="मुख्य नेविगेशन">
       <ul id="nav-links">
-        <li><a href="#hero" class="target-current" aria-current="true">Overview</a></li>
-        <li><a href="#about">Profile</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#skills">Capabilities</a></li>
-        <li><a href="#projects">Repositories</a></li>
-        <li><a href="#training">Training</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#hero" aria-current="true" data-i18n="nav.hero">Home</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#research" data-i18n="nav.research">Research</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#training" data-i18n="nav.training">Training</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
       </ul>
     </nav>
 
     <div class="nav-actions">
-      <a href="tel:+917389718429" class="nav-phone-chip">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-        </svg>
-        <span class="visually-hidden">Call Aryan Ahirwar </span><span>+91&nbsp;73897&nbsp;18429</span>
-      </a>
-
       <button type="button" class="hud-toggle-btn" id="lang-toggle" aria-pressed="false">
-        <span id="lang-label">EN</span><span class="visually-hidden"> language toggle</span>
-      </button>
-
-      <button type="button" class="hud-toggle-btn" id="webgl-toggle" aria-pressed="true">
-        <span id="webgl-label">3D: ON</span><span class="visually-hidden"> WebGL background</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+        <span id="lang-label">EN</span><span class="visually-hidden" data-i18n="lang.toggle"> language toggle</span>
       </button>
 
       <button type="button" class="hud-toggle-btn" id="audio-toggle" aria-pressed="false">
@@ -290,10 +273,11 @@
           <path id="audio-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.35"/>
           <path id="audio-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14" opacity="0.35"/>
         </svg>
-        <span id="audio-label">FX: OFF</span><span class="visually-hidden"> sound effects</span>
+        <span class="visually-hidden" id="audio-label">FX: OFF</span><span class="visually-hidden"> <span data-i18n="ui.sound">sound effects</span></span>
       </button>
 
-      <button type="button" id="drawer-open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+      <a class="header-contact" href="#contact"><span data-i18n="nav.contact">Contact</span><span aria-hidden="true">↗</span></a>
+      <button type="button" id="drawer-open" aria-label="Open navigation menu" data-hi-label="मेन्यू खोलें" aria-expanded="false" aria-controls="mobile-drawer">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
           <line x1="3" y1="6" x2="21" y2="6"/>
           <line x1="3" y1="12" x2="21" y2="12"/>
@@ -305,12 +289,12 @@
 </header>
 
 <!-- Native Modal <dialog> Swipe Navigation Drawer -->
-<dialog class="Drawer" id="mobile-drawer" aria-label="Mobile navigation">
+<dialog class="Drawer" id="mobile-drawer" aria-label="Mobile navigation" data-hi-label="मोबाइल मेन्यू">
   <div class="Drawer-scroller">
-    <nav class="Drawer-sheet" aria-label="Mobile sections">
+    <nav class="Drawer-sheet" aria-label="Mobile sections" data-hi-label="अनुभाग">
       <div class="Drawer-header">
         <span class="brand-text">VIPHACKER<span>.100</span></span>
-        <button type="button" id="drawer-close" class="Drawer-close" aria-label="Close navigation menu" autofocus>
+        <button type="button" id="drawer-close" class="Drawer-close" aria-label="Close navigation menu" data-hi-label="मेन्यू बंद करें" autofocus>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
             <line x1="18" y1="6" x2="6" y2="18"/>
             <line x1="6" y1="6" x2="18" y2="18"/>
@@ -319,19 +303,19 @@
       </div>
 
       <ul class="Drawer-links">
-        <li><a href="#hero">// 01_OVERVIEW</a></li>
-        <li><a href="#about">// 02_PROFILE</a></li>
-        <li><a href="#research">// 03_RESEARCH_PAPER</a></li>
-        <li><a href="#skills">// 04_CAPABILITIES</a></li>
-        <li><a href="#projects">// 05_REPOSITORIES</a></li>
-        <li><a href="#training">// 06_TRAINING</a></li>
-        <li><a href="#faq">// 07_FAQ</a></li>
-        <li><a href="#contact">// 08_CONTACT</a></li>
-        <li><a href="tel:+917389718429" class="drawer-call">// CALL: +91 73897 18429</a></li>
+        <li><a href="#hero" data-i18n="drawer.hero">Home</a></li>
+        <li><a href="#about" data-i18n="drawer.about">About</a></li>
+        <li><a href="#research" data-i18n="drawer.research">Research</a></li>
+        <li><a href="#skills" data-i18n="drawer.skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="drawer.projects">Projects</a></li>
+        <li><a href="#training" data-i18n="drawer.training">Training</a></li>
+        <li><a href="#faq" data-i18n="drawer.faq">FAQ</a></li>
+        <li><a href="#contact" data-i18n="drawer.contact">Contact</a></li>
+        <li><a href="tel:+917389718429" class="drawer-call">Call +91 73897 18429</a></li>
       </ul>
 
       <div class="Drawer-footer">
-        Swipe left or press Esc to close
+        <span data-i18n="drawer.hint">Swipe left or press Esc to close</span>
       </div>
     </nav>
   </div>
@@ -343,76 +327,82 @@
 <main id="main-content">
 
 <!-- HERO STAGE -->
-<section id="hero" tabindex="-1">
-  <div class="container">
+<section id="hero" tabindex="-1" data-enter>
+  <div class="container hero-layout">
     <div class="hero-grid">
-      <div class="hero-content">
-        <div class="security-badge-group">
-          <div class="security-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-            <span data-i18n="hero.badge">CYBERSECURITY RESEARCHER &amp; EDUCATOR</span>
-          </div>
-          <a href="#research" class="research-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-            </svg>
-            <span data-i18n="hero.researchBadge">PEER-REVIEWED AUTHOR (2026)</span>
-          </a>
-        </div>
-
-        <h1 class="hero-title">
-          <span class="glow-name">Aryan Ahirwar</span>
-          <span class="alias" data-i18n="hero.alias">&gt; Founder &amp; CEO, VIPHACKER.100</span>
-        </h1>
-
-        <p class="hero-subtext">
-          Ethical Hacker specializing in <strong>web application penetration testing</strong>, <strong>OSINT</strong>, and <strong>automated security triage</strong>. Co-author of peer-reviewed research on <strong>AI-based IoT classroom automation</strong> and pioneering practical <span class="highlight">Hindi-language cybersecurity training</span>.
-        </p>
-
+      <div class="hero-copy">
+        <p class="hero-role"><span data-i18n="intro.role">Cybersecurity researcher</span></p>
+        <h1 class="hero-title">Aryan <br>Ahirwar<span>.</span></h1>
+        <p class="hero-subtext" data-i18n="hero.summary0">I build <strong>open-source security tools</strong>, research AI and IoT, and teach ethical hacking in Hindi.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#projects">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
-              <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
-            </svg>
-            Explore Repositories
+            <span data-i18n="hero.projects">View projects</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
           </a>
-          <a class="btn btn-research" href="#research">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="16" y1="13" x2="8" y2="13"/>
-              <line x1="16" y1="17" x2="8" y2="17"/>
-            </svg>
-            Research Paper
-          </a>
-          <a class="btn btn-secondary" href="tel:+917389718429">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            +91 73897 18429
-          </a>
-          <a class="btn btn-outline" href="https://github.com/VIPHACKER100" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-            GitHub
+          <a class="btn btn-outline" href="#hero-terminal" id="terminal-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 5 7 7-7 7m9 0h9"/></svg>
+            <span data-i18n="intro.terminal">Open terminal</span>
           </a>
         </div>
+      </div>
+      <div class="identity-stage">
+        <div class="identity-visual" aria-hidden="true">
+          <img src="./assets/identity.webp" width="1254" height="1254" fetchpriority="high" alt="">
+          <div id="webgl-container" class="webgl-paused"></div>
+        </div>
+        <button type="button" id="webgl-toggle" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5"/></svg>
+          <span data-i18n="intro.globe">3D globe</span>
+        </button>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div class="hero-socials">
+        <a href="https://github.com/VIPHACKER100" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/viphacker100/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://www.youtube.com/@viphacker100" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="scroll-next" href="#about" aria-label="Scroll to about" data-hi-label="परिचय पर जाएँ">
+        <svg width="19" height="23" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v20m-7-7 7 7 7-7"/></svg>
+      </a>
+      <div class="hero-location"><span data-i18n="intro.location">Madhya Pradesh, IN</span><time id="local-time"></time></div>
+    </div>
+  </div>
+</section>
 
-        <div class="interactive-hint">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-          <span data-i18n="hero.hint">Interactive 3D Stage: Drag empty background space to orbit the holographic core.</span>
+<!-- ABOUT / OPERATIONAL DOSSIER -->
+<section id="about" class="section-wrapper" tabindex="-1">
+  <div class="container">
+    <div class="section-hud-header">
+      <span class="section-tag" data-i18n="ui.aboutTag">01 / Profile</span>
+      <h2 class="section-title">
+        <span data-i18n="about.titleMain">About</span>
+        <span data-i18n="about.titleAccent">me</span>
+      </h2>
+      <p class="section-desc" data-i18n="about.desc">I founded VIPHACKER.100 in 2023 to make practical cybersecurity training accessible to Hindi speakers.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="profile-path">
+        <div>
+          <span class="path-date" data-i18n="profile.study">Education</span>
+          <h3 data-i18n="profile.degree">Computer applications</h3>
+          <p data-i18n="bio0">I’m a BCA student at SAGE University, Indore, based in Shujalpur, Madhya Pradesh.</p>
+        </div>
+        <div>
+          <time class="path-date" datetime="2023-07" data-i18n="profile.start">July 2023</time>
+          <h3><a href="#training">VIPHACKER.100 <span aria-hidden="true">↘</span></a></h3>
+          <p data-i18n="bio2">I teach students in Hindi how to practice in a lab, respect the agreed scope and report vulnerabilities responsibly.</p>
+        </div>
+        <div>
+          <time class="path-date" datetime="2026-04-23" data-i18n="profile.date">April 2026</time>
+          <h3><a href="#research"><span data-i18n="profile.publication">Classroom energy research</span> <span aria-hidden="true">↘</span></a></h3>
+          <p data-i18n="profile.studyText">I co-authored a study on how computer vision and IoT can reduce electricity waste in classrooms.</p>
         </div>
       </div>
 
-      <!-- Interactive Cyber Command Terminal (stable, no tilt jitter) -->
-      <div class="terminal-hud" id="hero-terminal" aria-label="Interactive portfolio command terminal">
+      <!-- Portfolio terminal -->
+      <div class="terminal-hud" role="region" id="hero-terminal" tabindex="-1" aria-label="Interactive portfolio command terminal" data-hi-label="पोर्टफ़ोलियो टर्मिनल">
         <div class="terminal-header">
           <div class="terminal-dots" aria-hidden="true">
             <span class="terminal-dot red"></span>
@@ -426,20 +416,18 @@
             </svg>
             recon@viphacker100:~#
           </div>
-          <span class="terminal-badge">LIVE_SHELL</span>
+          <button type="button" class="terminal-help" data-i18n="profile.help">Help</button>
         </div>
 
-        <div class="terminal-screen" id="term-screen" role="log" aria-live="polite" aria-relevant="additions text">
-          <div class="t-line dim">// Initializing VIPHACKER.100 Telemetry Core v4.0...</div>
-          <div class="t-line dim">// Three.js r187 ESM &amp; Strict CSP: Ready.</div>
-          <div class="t-line success">[+] Operator: Aryan Ahirwar (VIPHACKER.100)</div>
-          <div class="t-line purple">[+] Research Paper: Vindhyan Bloom Research Journal (VB-2026-0013)</div>
-          <div class="t-line info">[+] Comms Node: +91 73897 18429</div>
-          <div class="t-line info">[+] Education Payload: Hindi-first cybersecurity curriculum</div>
-          <div class="t-line warning">[!] Type 'help', 'paper', 'bibtex', 'security', or 'lang hi'.</div>
+        <div class="terminal-screen" id="term-screen" tabindex="0" lang="en" role="log" aria-live="polite" aria-relevant="additions text">
+          <div class="t-line success">Welcome to Aryan’s portfolio.</div>
+          <div class="t-line">Type <strong>help</strong> to list commands, or try a shortcut below.</div>
+          <div class="t-line prompt">recon@viphacker100:~# whoami</div>
+          <div class="t-line info">Aryan Ahirwar · VIPHACKER.100</div>
+          <div class="t-line">Security researcher and Hindi educator</div>
         </div>
 
-        <div class="quick-commands" role="toolbar" aria-label="Quick terminal commands">
+        <div class="quick-commands" role="group" aria-label="Quick terminal commands" data-hi-label="त्वरित कमांड">
           <button type="button" class="quick-cmd-btn" data-cmd="whoami">$ whoami</button>
           <button type="button" class="quick-cmd-btn purple-btn" data-cmd="paper">$ paper</button>
           <button type="button" class="quick-cmd-btn purple-btn" data-cmd="bibtex">$ bibtex</button>
@@ -450,115 +438,37 @@
         </div>
 
         <form class="terminal-input-row" id="cli-form">
-          <label for="cli-input" class="visually-hidden">Terminal command input</label>
+          <label for="cli-input" class="visually-hidden" data-i18n="cmd.input">Terminal command input</label>
           <span class="terminal-prompt-label" aria-hidden="true">&gt;</span>
           <input
             type="text"
             class="terminal-cli-input"
             id="cli-input"
             name="command"
-            placeholder="Try 'help', 'paper', 'bibtex', 'lang hi'..."
+            placeholder="Try 'help', 'paper', 'bibtex', 'lang hi'..." data-hi-placeholder="‘help’, ‘paper’ या ‘lang en’ लिखें…"
             autocomplete="off"
             autocorrect="off"
             autocapitalize="none"
             spellcheck="false"
             enterkeyhint="send"
           >
-          <button type="submit" class="terminal-run-btn">Run</button>
+          <button type="submit" class="terminal-run-btn" data-i18n="cmd.run">Run</button>
         </form>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ABOUT / OPERATIONAL DOSSIER -->
-<section id="about" class="section-wrapper" tabindex="-1">
-  <div class="container">
-    <div class="section-hud-header">
-      <span class="section-tag">[ 01_OPERATIONAL_DOSSIER ]</span>
-      <h2 class="section-title">
-        <span data-i18n="about.titleMain">Founder &amp;</span>
-        <span data-i18n="about.titleAccent">Cybersecurity Vision</span>
-      </h2>
-      <p class="section-desc" data-i18n="about.desc">
-        Democratizing offensive security research and ethical hacking skills through open-source tooling, structured triage, peer-reviewed research, and vernacular Hindi education.
-      </p>
-    </div>
-
-    <div class="about-grid">
-      <div class="surface-card tilt-card bio-card">
-        <h3>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cyber-emerald)" stroke-width="2" aria-hidden="true" focusable="false">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-          Aryan Ahirwar
-        </h3>
-
-        <p class="bio-paragraph">
-          I am a Bachelor of Computer Applications (<span class="hl">BCA</span>) student at <span class="cyan">SAGE University, Indore</span>, and the founder of <span class="hl">VIPHACKER.100</span> (established July 2023), based in Shujalpur, Madhya Pradesh, India.
-        </p>
-
-        <p class="bio-paragraph">
-          Alongside offensive security research and engineering tools like <span class="cyan">ReconMaster</span>, <span class="cyan">VIPSQLi</span>, and <span class="cyan">DarkWin-AATK</span>, I co-authored peer-reviewed academic research on <span class="purple">AI-based Smart Energy Management using Computer Vision and IoT</span> published in the <span class="cyan">Vindhyan Bloom Research Journal (2026)</span>.
-        </p>
-
-        <p class="bio-paragraph">
-          My primary outreach mission is <span class="hl">Hindi-language cybersecurity education</span> for Indian beginners — breaking English-first language barriers so aspiring ethical hackers and defense researchers across tier-2 and tier-3 cities can build recognized, legal skillsets.
-        </p>
-
-        <div class="bio-meta-tags">
-          <div class="meta-chip"><span>AFFILIATION</span> SAGE University, Indore</div>
-          <div class="meta-chip"><span>LOCATION</span> Shujalpur, MP, India</div>
-          <div class="meta-chip"><span>DIRECT COMMS</span> +91 73897 18429</div>
-          <div class="meta-chip"><span>RESEARCH</span> Vindhyan Bloom (ISSN 2319-8478)</div>
-          <div class="meta-chip"><span>FOUNDED</span> July 2023</div>
-        </div>
-      </div>
-
-      <div class="surface-card tilt-card">
-        <div class="telemetry-header">
-          <h3 class="telemetry-title">TELEMETRY_LINK</h3>
-          <div class="telemetry-live-pulse">
-            <span class="status-dot" aria-hidden="true"></span> LIVE
-          </div>
-        </div>
-
-        <div class="telemetry-rows">
+    <div class="github-summary">
           <div class="telemetry-row">
-            <span class="telemetry-label">direct_comms_phone</span>
-            <a href="tel:+917389718429" class="telemetry-val cyan-val">+91 73897 18429</a>
-          </div>
-          <div class="telemetry-row">
-            <span class="telemetry-label">published_research</span>
-            <a href="./research/smart-energy-iot.html" class="telemetry-val purple-val">VB-2026-0013 [DOI]</a>
-          </div>
-          <div class="telemetry-row">
-            <span class="telemetry-label">brand_established</span>
-            <span class="telemetry-val">2023.07</span>
-          </div>
-          <div class="telemetry-row">
-            <span class="telemetry-label">github_public_repos</span>
+            <span class="telemetry-label" data-i18n="ui.repos">Public repositories</span>
             <span class="telemetry-val" id="stat-repos">9+</span>
           </div>
           <div class="telemetry-row">
-            <span class="telemetry-label">github_total_stars</span>
-            <span class="telemetry-val" id="stat-stars">8+</span>
+            <span class="telemetry-label" data-i18n="ui.stars">Stars on listed projects</span>
+            <span class="telemetry-val" id="stat-stars">8</span>
           </div>
           <div class="telemetry-row">
-            <span class="telemetry-label">community_followers</span>
-            <span class="telemetry-val" id="stat-followers">15+</span>
+            <span class="telemetry-label" data-i18n="ui.followers">GitHub followers</span>
+            <span class="telemetry-val" id="stat-followers">—</span>
           </div>
-          <div class="telemetry-row">
-            <span class="telemetry-label">education_medium</span>
-            <span class="telemetry-val lang"><span lang="hi">हिन्दी</span> (Hindi)</span>
-          </div>
-          <div class="telemetry-row">
-            <span class="telemetry-label">security_policy</span>
-            <a href="./.well-known/security.txt" class="telemetry-val cyan-val">RFC 9116</a>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -567,68 +477,37 @@
 <section id="research" class="section-wrapper" tabindex="-1">
   <div class="container">
     <div class="section-hud-header">
-      <span class="section-tag purple-tag">[ 02_PEER_REVIEWED_RESEARCH ]</span>
+      <span class="section-tag purple-tag" data-i18n="ui.researchTag">02 / Publication</span>
       <h2 class="section-title">
         <span data-i18n="research.titleMain">Published</span>
-        <span data-i18n="research.titleAccent">Research Paper</span>
+        <span data-i18n="research.titleAccent">research</span>
       </h2>
-      <p class="section-desc" data-i18n="research.desc">
-        Peer-reviewed academic research integrating artificial intelligence, real-time computer vision, and IoT automation for occupancy-aware classroom energy management.
-      </p>
+      <p class="section-desc" data-i18n="research.desc">How can a classroom use less electricity without leaving students in the dark?</p>
     </div>
 
-    <article class="surface-card tilt-card research-feature-card">
-      <div class="research-badge-strip">
-        <span class="res-pill purple">PEER-REVIEWED JOURNAL</span>
-        <span class="res-pill cyan">ISSN: 2319-8478</span>
-        <span class="res-pill gold">VOL. 15 | ISSUE 2</span>
-        <span class="res-pill purple">PUBLISHED: 23 APR 2026</span>
+    <article class="paper-preview">
+      <div class="paper-copy">
+        <p class="paper-date"><span data-i18n="ui.journal">Peer-reviewed journal</span> · <time datetime="2026-04-23">23 Apr 2026</time></p>
+        <h3 class="research-paper-title" lang="en">An AI-Based Occupancy-Aware Smart Energy Management System for Classroom Automation Using Computer Vision and IOT</h3>
+        <p class="research-authors">Teena Yadav, Anjali Dewda &amp; <strong>Aryan Ahirwar</strong></p>
+        <p class="research-abstract" data-i18n="research.abstract0">Our system uses computer vision to identify which parts of a classroom are occupied. IoT relays then control lighting and ventilation in each zone, so empty rows can stay dark while students work.</p>
+        <p class="journal-source">Vindhyan Bloom Research Journal · 15(2)<br>
+          <a href="https://doi.org/10.5281/zenodo.19737528" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.19737528 ↗</a>
+        </p>
       </div>
-
-      <h3 class="research-paper-title">
-        An AI-Based Occupancy-Aware Smart Energy Management System for Classroom Automation Using Computer Vision and IOT
-      </h3>
-
-      <div class="research-authors">
-        <strong>Authors:</strong> Teena Yadav (Assistant Professor), Anjali Dewda, <strong>Aryan Ahirwar</strong> &bull; SAGE University, Indore
-      </div>
-
-      <div class="research-journal-meta">
-        <div><span class="meta-k">Published in:</span> <span class="j-name">Vindhyan Bloom Research Journal</span> (IT &amp; Business Analytics Section)</div>
-        <div><span class="meta-k">Manuscript Ref:</span> <strong>VB-2026-0013</strong> &bull; Indexed in Zenodo &amp; Google Scholar</div>
-        <div>
-          <span class="meta-k">DOI:</span>
-          <a class="doi-link" href="https://doi.org/10.5281/zenodo.19737528" target="_blank" rel="noopener noreferrer">
-            10.5281/zenodo.19737528 &nearr;
-          </a>
-        </div>
-      </div>
-
-      <p class="research-abstract">
-        This paper designs and evaluates an occupancy-aware automated energy management architecture. Utilizing edge computer vision detection paired with IoT microcontroller relays, the system dynamically monitors classroom density and coordinates illumination and environmental controls in real time, substantially reducing educational campus power waste while maintaining occupant comfort.
-      </p>
-
-      <ul class="skill-tags-list" aria-label="Research topics">
-        <li class="skill-tag-pill purple-pill">Computer Vision</li>
-        <li class="skill-tag-pill purple-pill">IoT Automation</li>
-        <li class="skill-tag-pill">AI Energy Optimization</li>
-        <li class="skill-tag-pill">Edge Computing</li>
-        <li class="skill-tag-pill">Smart Classroom Automation</li>
-        <li class="skill-tag-pill">SAGE University, Indore</li>
-      </ul>
-
+      <img class="classroom-art" src="./assets/classroom.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="A classroom with the occupied row lit and the empty rows dark." data-hi-alt="कक्षा में केवल विद्यार्थियों वाली कतार में रोशनी है।">
       <div class="research-actions">
         <a class="btn btn-primary" href="./research/smart-energy-iot.html">
-          Full Paper Dossier &amp; Citation
+          <span data-i18n="research.dossier">Read the paper</span>
         </a>
         <a class="btn btn-secondary" href="https://vindhyanbloom.com/paper_detail.php?id=VB-2026-0013" target="_blank" rel="noopener noreferrer">
-          View on Vindhyan Bloom
+          <span data-i18n="research.view">View journal</span>
         </a>
         <a class="btn btn-outline" href="https://vindhyanbloom.com/uploads/papers/PUB_18_20260425.pdf" target="_blank" rel="noopener noreferrer">
-          Download PDF
+          <span data-i18n="research.pdf">Download PDF</span>
         </a>
-        <button type="button" class="btn btn-research btn-sm" id="copy-bibtex-btn">Copy BibTeX</button>
-        <button type="button" class="btn btn-outline btn-sm" id="copy-apa-btn">Copy APA</button>
+        <button type="button" class="btn btn-research btn-sm" id="copy-bibtex-btn" data-i18n="research.bib">Copy BibTeX</button>
+        <button type="button" class="btn btn-outline btn-sm" id="copy-apa-btn" data-i18n="research.apa">Copy APA</button>
       </div>
       <div id="citation-status" class="inline-status" role="status" aria-live="polite"></div>
     </article>
@@ -639,27 +518,21 @@
 <section id="skills" class="section-wrapper" tabindex="-1">
   <div class="container">
     <div class="section-hud-header">
-      <span class="section-tag">[ 03_CAPABILITIES_MATRIX ]</span>
+      <span class="section-tag" data-i18n="ui.skillsTag">03 / Expertise</span>
       <h2 class="section-title">
-        <span data-i18n="skills.titleMain">Security &amp;</span>
-        <span data-i18n="skills.titleAccent">Technical Arsenal</span>
+        <span data-i18n="skills.titleMain">Technical</span>
+        <span data-i18n="skills.titleAccent">skills</span>
       </h2>
-      <p class="section-desc">
-        Specialized security capabilities built through continuous lab simulation, responsible bug bounty methodologies, and open-source automation engineering.
-      </p>
+      <p class="section-desc" data-i18n="intro0">The tools and methods I use in security assessments, research and training.</p>
     </div>
 
-    <div class="skills-grid">
-      <article class="surface-card tilt-card skill-hud-card">
-        <h3>Web App Pentesting <span class="skill-badge verified">VERIFIED</span></h3>
-        <div class="skill-meter-wrap">
-          <div class="skill-meter-info">
-            <span>METHODOLOGY: OWASP TOP 10</span>
-            <span>95%</span>
-          </div>
-          <progress class="skill-progress" value="95" max="100" aria-label="Web Application Penetration Testing proficiency 95%"></progress>
-        </div>
-        <ul class="skill-tags-list">
+    <div class="skill-index">
+      <img src="./assets/skills.webp" class="skill-art" width="1254" height="1254" loading="lazy" decoding="async" alt="">
+      <div class="skill-list">
+        <details name="skills" class="skill-row" open>
+          <summary><span class="row-number" aria-hidden="true">01</span><span data-i18n="ui.web">Web App Pentesting</span></summary>
+          <div class="skill-body">
+            <ul class="skill-tags-list">
           <li class="skill-tag-pill">Burp Suite Pro</li>
           <li class="skill-tag-pill">SQL Injection (SQLi)</li>
           <li class="skill-tag-pill">Cross-Site Scripting (XSS)</li>
@@ -667,18 +540,16 @@
           <li class="skill-tag-pill">CSRF / SSRF</li>
           <li class="skill-tag-pill">IDOR</li>
         </ul>
-      </article>
-
-      <article class="surface-card tilt-card skill-hud-card">
-        <h3>OSINT &amp; Recon <span class="skill-badge active">ACTIVE</span></h3>
-        <div class="skill-meter-wrap">
-          <div class="skill-meter-info">
-            <span>INTELLIGENCE &amp; FOOTPRINTING</span>
-            <span>90%</span>
+            <div class="skill-meter-wrap">
+              <label class="skill-meter-info" for="level-0"><span data-i18n="skills.rating">Self-assessment</span><span>95%</span></label>
+              <progress id="level-0" class="skill-progress" value="95" max="100"></progress>
+            </div>
           </div>
-          <progress class="skill-progress" value="90" max="100" aria-label="OSINT and Recon proficiency 90%"></progress>
-        </div>
-        <ul class="skill-tags-list">
+        </details>
+        <details name="skills" class="skill-row">
+          <summary><span class="row-number" aria-hidden="true">02</span><span data-i18n="ui.osint">OSINT &amp; Recon</span></summary>
+          <div class="skill-body">
+            <ul class="skill-tags-list">
           <li class="skill-tag-pill">Subdomain Enumeration</li>
           <li class="skill-tag-pill">Google Dorking</li>
           <li class="skill-tag-pill">SOCMINT</li>
@@ -686,18 +557,16 @@
           <li class="skill-tag-pill">Archive Mining</li>
           <li class="skill-tag-pill">Asset Discovery</li>
         </ul>
-      </article>
-
-      <article class="surface-card tilt-card skill-hud-card">
-        <h3>Bug Bounty Hunting <span class="skill-badge active">ACTIVE</span></h3>
-        <div class="skill-meter-wrap">
-          <div class="skill-meter-info">
-            <span>TRIAGE &amp; DISCLOSURE</span>
-            <span>88%</span>
+            <div class="skill-meter-wrap">
+              <label class="skill-meter-info" for="level-1"><span data-i18n="skills.rating">Self-assessment</span><span>90%</span></label>
+              <progress id="level-1" class="skill-progress" value="90" max="100"></progress>
+            </div>
           </div>
-          <progress class="skill-progress" value="88" max="100" aria-label="Bug Bounty Hunting proficiency 88%"></progress>
-        </div>
-        <ul class="skill-tags-list">
+        </details>
+        <details name="skills" class="skill-row">
+          <summary><span class="row-number" aria-hidden="true">03</span><span data-i18n="ui.bounty">Bug Bounty Hunting</span></summary>
+          <div class="skill-body">
+            <ul class="skill-tags-list">
           <li class="skill-tag-pill">Responsible Disclosure</li>
           <li class="skill-tag-pill">Report Writing (CVSS)</li>
           <li class="skill-tag-pill">Scope Discipline</li>
@@ -705,61 +574,61 @@
           <li class="skill-tag-pill">Fuzzing</li>
           <li class="skill-tag-pill">API Security</li>
         </ul>
-      </article>
-
-      <article class="surface-card tilt-card skill-hud-card">
-        <h3>Security Automation <span class="skill-badge verified">VERIFIED</span></h3>
-        <div class="skill-meter-wrap">
-          <div class="skill-meter-info">
-            <span>SCAN ENGINES &amp; CLI</span>
-            <span>92%</span>
+            <div class="skill-meter-wrap">
+              <label class="skill-meter-info" for="level-2"><span data-i18n="skills.rating">Self-assessment</span><span>88%</span></label>
+              <progress id="level-2" class="skill-progress" value="88" max="100"></progress>
+            </div>
           </div>
-          <progress class="skill-progress" value="92" max="100" aria-label="Security Automation proficiency 92%"></progress>
-        </div>
-        <ul class="skill-tags-list">
+        </details>
+        <details name="skills" class="skill-row">
+          <summary><span class="row-number" aria-hidden="true">04</span><span data-i18n="ui.automation">Security Automation</span></summary>
+          <div class="skill-body">
+            <ul class="skill-tags-list">
           <li class="skill-tag-pill">Python</li>
           <li class="skill-tag-pill">Bash / PowerShell</li>
           <li class="skill-tag-pill">Scanner Dashboards</li>
           <li class="skill-tag-pill">REST API Integration</li>
           <li class="skill-tag-pill">Modular Scanners</li>
         </ul>
-      </article>
-
-      <article class="surface-card tilt-card skill-hud-card">
-        <h3>AI &amp; IoT Research <span class="skill-badge verified">PUBLISHED</span></h3>
-        <div class="skill-meter-wrap">
-          <div class="skill-meter-info">
-            <span>COMPUTER VISION &amp; AUTOMATION</span>
-            <span>90%</span>
+            <div class="skill-meter-wrap">
+              <label class="skill-meter-info" for="level-3"><span data-i18n="skills.rating">Self-assessment</span><span>92%</span></label>
+              <progress id="level-3" class="skill-progress" value="92" max="100"></progress>
+            </div>
           </div>
-          <progress class="skill-progress" value="90" max="100" aria-label="AI and IoT Research proficiency 90%"></progress>
-        </div>
-        <ul class="skill-tags-list">
+        </details>
+        <details name="skills" class="skill-row">
+          <summary><span class="row-number" aria-hidden="true">05</span><span data-i18n="ui.ai">AI &amp; IoT Research</span></summary>
+          <div class="skill-body">
+            <ul class="skill-tags-list">
           <li class="skill-tag-pill">Computer Vision</li>
           <li class="skill-tag-pill">IoT Sensors &amp; Relays</li>
           <li class="skill-tag-pill">Multi-Agent Systems</li>
           <li class="skill-tag-pill">Phishing Detection ML</li>
           <li class="skill-tag-pill">Local LLM Deployments</li>
         </ul>
-      </article>
-
-      <article class="surface-card tilt-card skill-hud-card">
-        <h3>Hindi Security Training <span class="skill-badge verified">FLAGSHIP</span></h3>
-        <div class="skill-meter-wrap">
-          <div class="skill-meter-info">
-            <span>VERNACULAR EDUCATION IMPACT</span>
-            <span>98%</span>
+            <div class="skill-meter-wrap">
+              <label class="skill-meter-info" for="level-4"><span data-i18n="skills.rating">Self-assessment</span><span>90%</span></label>
+              <progress id="level-4" class="skill-progress" value="90" max="100"></progress>
+            </div>
           </div>
-          <progress class="skill-progress" value="98" max="100" aria-label="Hindi Cybersecurity Training impact 98%"></progress>
-        </div>
-        <ul class="skill-tags-list">
+        </details>
+        <details name="skills" class="skill-row">
+          <summary><span class="row-number" aria-hidden="true">06</span><span data-i18n="ui.education">Hindi Security Training</span></summary>
+          <div class="skill-body">
+            <ul class="skill-tags-list">
           <li class="skill-tag-pill">Curriculum Design</li>
           <li class="skill-tag-pill">Live Masterclasses</li>
           <li class="skill-tag-pill">Telegram Mentorship</li>
           <li class="skill-tag-pill">Practical Lab Setups</li>
           <li class="skill-tag-pill">Cyber Safety Advocacy</li>
         </ul>
-      </article>
+            <div class="skill-meter-wrap">
+              <label class="skill-meter-info" for="level-5"><span data-i18n="skills.rating">Self-assessment</span><span>98%</span></label>
+              <progress id="level-5" class="skill-progress" value="98" max="100"></progress>
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 </section>
@@ -768,27 +637,25 @@
 <section id="projects" class="section-wrapper" tabindex="-1">
   <div class="container">
     <div class="section-hud-header">
-      <span class="section-tag">[ 04_COMMAND_DECK ]</span>
+      <span class="section-tag" data-i18n="ui.repoTag">04 / GitHub</span>
       <h2 class="section-title">
-        <span data-i18n="projects.titleMain">Open-Source</span>
-        <span data-i18n="projects.titleAccent">Security Tools</span>
+        <span data-i18n="projects.titleMain">Open-source</span>
+        <span data-i18n="projects.titleAccent">security tools</span>
       </h2>
-      <p class="section-desc">
-        Curated repositories and security frameworks engineered by VIPHACKER.100, synced cleanly with GitHub and cached locally for instant performance.
-      </p>
+      <p class="section-desc" data-i18n="intro1">Search my GitHub projects by name, description or programming language.</p>
     </div>
 
-    <search class="projects-deck-filter" aria-label="Filter and search repositories">
-      <div class="filter-pills" id="project-filters" role="group" aria-label="Repository category filter">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Modules</button>
-        <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">Security Tools</button>
-        <button type="button" class="filter-btn" data-filter="recon" aria-pressed="false">Recon &amp; OSINT</button>
-        <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI / Automation</button>
+    <search class="projects-deck-filter" aria-label="Filter and search repositories" data-hi-label="प्रोजेक्ट खोजें और छाँटें">
+      <div class="filter-pills" id="project-filters" role="group" aria-label="Repository category filter" data-hi-label="प्रोजेक्ट श्रेणी">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="projects.all">All projects</button>
+        <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false" data-i18n="projects.tools">Security tools</button>
+        <button type="button" class="filter-btn" data-filter="recon" aria-pressed="false" data-i18n="projects.recon">Recon &amp; OSINT</button>
+        <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false" data-i18n="projects.ai">AI / Automation</button>
       </div>
 
       <div class="repo-controls-right">
         <div class="search-box-wrap">
-          <label for="repo-search-input" class="visually-hidden">Search security repositories</label>
+          <label for="repo-search-input" class="visually-hidden" data-i18n="projects.search">Search security repositories</label>
           <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
             <circle cx="11" cy="11" r="8"/>
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -797,7 +664,7 @@
             type="search"
             id="repo-search-input"
             name="q"
-            placeholder="Search security modules..."
+            placeholder="Search projects…" data-hi-placeholder="प्रोजेक्ट खोजें…"
             autocomplete="off"
             autocorrect="off"
             autocapitalize="none"
@@ -806,23 +673,43 @@
           >
         </div>
 
-        <label for="repo-sort-select" class="visually-hidden">Sort repositories</label>
-        <select id="repo-sort-select" class="sort-select" aria-label="Sort repositories">
-          <option value="featured">Sort: Featured</option>
-          <option value="stars">Sort: Most Stars</option>
-          <option value="updated">Sort: Recently Updated</option>
+        <label for="repo-sort-select" class="visually-hidden" data-i18n="projects.sort">Sort repositories</label>
+        <select id="repo-sort-select" class="sort-select" aria-label="Sort repositories" data-hi-label="क्रम चुनें">
+          <option value="featured" data-i18n="sort.featured">Sort: Featured</option>
+          <option value="stars" data-i18n="sort.stars">Sort: Most Stars</option>
+          <option value="updated" data-i18n="sort.updated">Sort: Recently Updated</option>
         </select>
       </div>
     </search>
 
-    <div id="repo-results-live" class="visually-hidden" role="status" aria-live="polite"></div>
+    <div class="repo-toolbar">
+      <span id="repo-results-live" role="status" aria-live="polite"></span>
+      <div class="view-switch" role="group" aria-label="Project layout" data-hi-label="प्रोजेक्ट दिखाने का तरीका" hidden>
+        <button type="button" data-view="grid" aria-pressed="true" aria-controls="repos-container">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1h5v5H1zm9 0h5v5h-5zM1 10h5v5H1zm9 0h5v5h-5z"/></svg>
+          <span data-i18n="projects.grid">Grid</span>
+        </button>
+        <button type="button" data-view="list" aria-pressed="false" aria-controls="repos-container">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg>
+          <span data-i18n="projects.list">List</span>
+        </button>
+      </div>
+    </div>
+    <dialog id="project-dialog" aria-labelledby="project-name">
+      <form method="dialog"><button class="close-project" aria-label="Close project" data-hi-label="प्रोजेक्ट बंद करें" autofocus>×</button></form>
+      <span class="section-tag">GitHub</span>
+      <h3 id="project-name"></h3>
+      <p id="project-description" lang="en"></p>
+      <dl id="project-facts"></dl>
+      <a class="btn btn-primary" id="project-source" target="_blank" rel="noopener noreferrer" data-i18n="projects.open">View on GitHub ↗</a>
+    </dialog>
 
     <div class="repos-grid" id="repos-container">
       <!-- Populated immediately on hydration with flagship snapshot to prevent CLS -->
       <article class="surface-card repo-card">
         <div class="repo-card-top">
           <div class="repo-card-header">
-            <h3 class="repo-title">ReconMaster <span class="repo-badge featured-badge">FLAGSHIP</span></h3>
+            <h3 class="repo-title">ReconMaster <span class="repo-badge featured-badge" data-i18n="ui.featured">FLAGSHIP</span></h3>
             <span class="repo-stars">★ 2</span>
           </div>
           <p class="repo-desc">Comprehensive reconnaissance framework integrating multiple security tools for subdomain discovery, DNS validation, and asset mapping.</p>
@@ -835,7 +722,7 @@
       <article class="surface-card repo-card">
         <div class="repo-card-top">
           <div class="repo-card-header">
-            <h3 class="repo-title">VIPSQLi <span class="repo-badge featured-badge">FLAGSHIP</span></h3>
+            <h3 class="repo-title">VIPSQLi <span class="repo-badge featured-badge" data-i18n="ui.featured">FLAGSHIP</span></h3>
             <span class="repo-stars">★ 1</span>
           </div>
           <p class="repo-desc">Fast, accurate, and safe SQL injection triage tool identifying real vulnerabilities in under 30 seconds without destructive payloads.</p>
@@ -848,7 +735,7 @@
       <article class="surface-card repo-card">
         <div class="repo-card-top">
           <div class="repo-card-header">
-            <h3 class="repo-title">DarkWin-AATK <span class="repo-badge featured-badge">FLAGSHIP</span></h3>
+            <h3 class="repo-title">DarkWin-AATK <span class="repo-badge featured-badge" data-i18n="ui.featured">FLAGSHIP</span></h3>
             <span class="repo-stars">★ 1</span>
           </div>
           <p class="repo-desc">Advanced Automation Toolkit tailored for ethical hackers, bug bounty researchers, and rapid security reconnaissance.</p>
@@ -867,7 +754,7 @@
     <div class="repo-status-footer">
       <div id="repo-sync-status">$ sync status: initializing...</div>
       <a href="https://github.com/VIPHACKER100?tab=repositories" target="_blank" rel="noopener noreferrer">
-        View full catalog on GitHub &rarr;
+        <span data-i18n="projects.github">View full catalog on GitHub</span> &rarr;
       </a>
     </div>
   </div>
@@ -877,70 +764,55 @@
 <section id="training" class="section-wrapper" tabindex="-1">
   <div class="container">
     <div class="section-hud-header">
-      <span class="section-tag">[ 05_VERNACULAR_EDUCATION ]</span>
+      <span class="section-tag" data-i18n="ui.trainingTag">05 / Teaching</span>
       <h2 class="section-title">
-        <span data-i18n="training.titleMain">Hindi</span>
-        <span data-i18n="training.titleAccent">Cybersecurity Mission</span>
+        <span data-i18n="training.titleMain">Cybersecurity</span>
+        <span data-i18n="training.titleAccent">in Hindi</span>
       </h2>
-      <p class="section-desc" data-i18n="training.desc">
-        Eliminating language barriers for Indian students. Rigorous security pedagogy in Hindi bridging foundational theory to practical defensive and offensive competence.
-      </p>
+      <p class="section-desc" data-i18n="training.desc">New to cybersecurity? Start with how the web works, then test your understanding with three questions.</p>
     </div>
 
-    <div class="training-showcase">
-      <article class="surface-card tilt-card train-card">
-        <div class="train-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-            <line x1="8" y1="21" x2="16" y2="21"/>
-            <line x1="12" y1="17" x2="12" y2="21"/>
-          </svg>
+    <div class="lesson-layout">
+      <ol class="lessons">
+        <li>
+          <h3 data-i18n="training.c1.title">Networking and Linux</h3>
+          <p data-i18n="training.c1.body">Follow a browser request from a domain name to a server. Practice basic commands in a local Linux lab.</p>
+        </li>
+        <li>
+          <h3 data-i18n="training.c2.title">Web security labs</h3>
+          <p data-i18n="training.c2.body">Learn how web sessions work, how to read HTTP messages and why permission matters before any testing.</p>
+        </li>
+        <li>
+          <h3 data-i18n="training.c3.title">Responsible disclosure</h3>
+          <p data-i18n="training.c3.body">Write a clear report, explain who is affected and share the findings privately with the right team.</p>
+        </li>
+      </ol>
+      <div class="practice" id="practice" hidden>
+        <div class="practice-heading">
+          <h3 data-i18n="training.practice">Quick quiz</h3>
+          <span id="practice-count"></span>
         </div>
-        <h3 data-i18n="training.c1.title">01. Ethical Hacking Foundations</h3>
-        <p data-i18n="training.c1.body">
-          Built for absolute beginners without prerequisites. Networking fundamentals, Linux CLI navigation, ethical boundaries, and legal frameworks taught 100% in Hindi.
-        </p>
-      </article>
-
-      <article class="surface-card tilt-card train-card">
-        <div class="train-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-            <polyline points="16 18 22 12 16 6"/>
-            <polyline points="8 6 2 12 8 18"/>
-          </svg>
-        </div>
-        <h3 data-i18n="training.c2.title">02. Web Pentesting &amp; Bug Bounty</h3>
-        <p data-i18n="training.c2.body">
-          Hands-on deep dives into Burp Suite workflows, SQL injection, authentication flaws, and real-world vulnerability triage balancing attacker and defender perspectives.
-        </p>
-      </article>
-
-      <article class="surface-card tilt-card train-card">
-        <div class="train-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-          </svg>
-        </div>
-        <h3 data-i18n="training.c3.title">03. Career &amp; Responsible Disclosure</h3>
-        <p data-i18n="training.c3.body">
-          Guiding Indian students toward recognized bug bounty programs, structured CVSS report writing, responsible disclosure ethics, and cybersecurity careers.
-        </p>
-      </article>
+        <div class="practice-track" aria-hidden="true"><span></span></div>
+        <p id="practice-question" tabindex="-1"></p>
+        <div id="practice-choices" role="group" aria-labelledby="practice-question"></div>
+        <p id="practice-feedback" role="status"></p>
+        <button type="button" id="practice-next" class="btn btn-primary" hidden></button>
+      </div>
     </div>
 
     <div class="channels-strip">
-      <span class="channels-label">Join The Community:</span>
+      <span class="channels-label" data-i18n="community">Follow the lessons</span>
       <a class="channel-btn youtube" href="https://www.youtube.com/@viphacker100" target="_blank" rel="noopener noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
           <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
         </svg>
-        YouTube Channel
+        <span data-i18n="ui.channel">YouTube Channel</span>
       </a>
       <a class="channel-btn telegram" href="https://t.me/viphacker100" target="_blank" rel="noopener noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
           <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18.718-1.574 7.42-2.28 10.748-.299 1.408-.858 1.637-1.396 1.66-.998.04-1.748-.68-2.716-1.312-1.516-.988-2.37-1.602-3.837-2.569-1.696-1.117-.597-1.73.37-2.733.253-.263 4.654-4.267 4.739-4.63.01-.046.02-.218-.08-.313-.102-.095-.253-.063-.362-.038-.155.035-2.628 1.67-7.417 4.9-1.077.74-2.052.753-2.923.565-.96-.208-1.872-.6-2.784-.962-.112-.045-.224-.09-.333-.134.908-.363 2.183-.758 3.553-1.22 5.362-1.808 8.941-2.99 10.737-3.547 5.127-1.591 6.193-1.868 6.888-1.88.153-.003.496.035.718.216.188.153.24.36.264.506.024.148.01.405-.008.497z"/>
         </svg>
-        Telegram Group
+        <span data-i18n="ui.telegram">Telegram Group</span>
       </a>
       <a class="channel-btn" href="https://www.instagram.com/viphacker.100/" target="_blank" rel="noopener noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
@@ -958,50 +830,56 @@
 <section id="faq" class="section-wrapper" tabindex="-1">
   <div class="container">
     <div class="section-hud-header">
-      <span class="section-tag">[ 06_KNOWLEDGE_BASE ]</span>
+      <span class="section-tag" data-i18n="ui.faqTag">06 / FAQ</span>
       <h2 class="section-title">
-        <span data-i18n="faq.titleMain">Frequently Asked</span>
-        <span data-i18n="faq.titleAccent">Questions</span>
+        <span data-i18n="faq.titleMain">Frequently asked</span>
+        <span data-i18n="faq.titleAccent">questions</span>
       </h2>
-      <p class="section-desc">
-        Quick answers about Aryan Ahirwar's background, Hindi cybersecurity mentorship, published research, and open-source tools.
+      <p class="section-desc" data-i18n="intro2">
+        More about my background, research and teaching.
       </p>
+      <button type="button" id="faq-toggle" class="btn btn-outline" aria-controls="faq-list" hidden></button>
     </div>
 
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>Who is Aryan Ahirwar (VIPHACKER.100)?</summary>
-        <div class="faq-answer">
+    <div class="faq-list" id="faq-list">
+      <details id="faq-about" class="faq-item" open>
+        <summary data-i18n="question0">Who is Aryan Ahirwar (VIPHACKER.100)?</summary>
+        <div class="faq-answer" data-i18n="answer0">
           Aryan Ahirwar is an ethical hacker, cybersecurity educator, and founder of VIPHACKER.100. He is a BCA student at SAGE University, Indore, based in Shujalpur, Madhya Pradesh, India.
         </div>
+        <a class="faq-jump" href="#about"><span data-i18n="faq.link0">About me</span> ↘</a>
       </details>
 
-      <details class="faq-item">
-        <summary>What is VIPHACKER.100 and its mission?</summary>
-        <div class="faq-answer">
+      <details id="faq-training" class="faq-item">
+        <summary data-i18n="question1">What is VIPHACKER.100 and its mission?</summary>
+        <div class="faq-answer" data-i18n="answer1">
           VIPHACKER.100 is a cybersecurity education and tooling initiative founded in July 2023 by Aryan Ahirwar. Its core mission is delivering practical, legal cybersecurity and ethical hacking education in Hindi for Indian beginners.
         </div>
+        <a class="faq-jump" href="#training"><span data-i18n="faq.link1">Browse training</span> ↘</a>
       </details>
 
-      <details class="faq-item">
-        <summary>What peer-reviewed academic research has Aryan Ahirwar published?</summary>
-        <div class="faq-answer">
+      <details id="faq-research" class="faq-item">
+        <summary data-i18n="question2">What peer-reviewed academic research has Aryan Ahirwar published?</summary>
+        <div class="faq-answer" data-i18n="answer2">
           Aryan Ahirwar co-authored <em>An AI-Based Occupancy-Aware Smart Energy Management System for Classroom Automation Using Computer Vision and IOT</em>, published in the Vindhyan Bloom Research Journal (ISSN: 2319-8478, Vol. 15, Issue 2, April 2026, DOI: 10.5281/zenodo.19737528).
         </div>
+        <a class="faq-jump" href="#research"><span data-i18n="faq.link2">Read the research</span> ↘</a>
       </details>
 
-      <details class="faq-item">
-        <summary>What open-source security tools has VIPHACKER.100 engineered?</summary>
-        <div class="faq-answer">
+      <details id="faq-projects" class="faq-item">
+        <summary data-i18n="question3">What open-source security tools has VIPHACKER.100 engineered?</summary>
+        <div class="faq-answer" data-i18n="answer3">
           Flagship repositories include ReconMaster (automated multi-tool reconnaissance), VIPSQLi (safe 30-second SQL injection triage), DarkWin-AATK (automation toolkit for ethical hackers), LLM-COUNCIL (multi-agent security assessment), and PhishShield-Engine (AI phishing defense).
         </div>
+        <a class="faq-jump" href="#projects"><span data-i18n="faq.link3">Explore projects</span> ↘</a>
       </details>
 
-      <details class="faq-item">
-        <summary>How can I contact Aryan Ahirwar for security collaboration or training?</summary>
-        <div class="faq-answer">
+      <details id="faq-contact" class="faq-item">
+        <summary data-i18n="question4">How can I contact Aryan Ahirwar for security collaboration or training?</summary>
+        <div class="faq-answer" data-i18n="answer4">
           Reach Aryan directly via phone or WhatsApp at +91 73897 18429, email viphacker.100.org@gmail.com, or through GitHub (@VIPHACKER100), YouTube (@viphacker100), and Telegram (@viphacker100).
         </div>
+        <a class="faq-jump" href="#contact"><span data-i18n="faq.link4">Get in touch</span> ↘</a>
       </details>
     </div>
   </div>
@@ -1011,46 +889,49 @@
 <section id="contact" class="section-wrapper" tabindex="-1">
   <div class="container">
     <div class="section-hud-header">
-      <span class="section-tag">[ 07_ESTABLISH_UPLINK ]</span>
+      <span class="section-tag" data-i18n="ui.contactTag">07 / Contact</span>
       <h2 class="section-title">
-        <span data-i18n="contact.titleMain">Direct</span>
-        <span data-i18n="contact.titleAccent">Transmission &amp; Voice</span>
+        <span data-i18n="contact.titleMain">Get in</span>
+        <span data-i18n="contact.titleAccent">touch</span>
       </h2>
-      <p class="section-desc" data-i18n="contact.desc">
-        Initiate direct contact for security inquiries, vulnerability triage discussions, academic collaboration, Hindi training workshops, or voice uplink.
-      </p>
+      <p class="section-desc" data-i18n="contact.desc">Reach out about a security review, a research collaboration or a workshop in Hindi.</p>
     </div>
 
     <div class="contact-grid">
-      <div class="surface-card">
+      <div class="surface-card message-panel">
         <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="contact-form-heading">
-          <h3 id="contact-form-heading" class="visually-hidden">Send a message to Aryan Ahirwar</h3>
+          <h3 id="contact-form-heading" class="direct-title" data-i18n="contact.form">Send a message</h3>
           <input type="hidden" name="access_key" value="05381494-db35-49a2-8202-b848c2888ec4">
 
           <!-- Accessible Honeypot Spam Protection (Web3Forms compatible) -->
           <div class="visually-hidden" aria-hidden="true">
-            <label for="contact-botcheck">Leave this unchecked</label>
+            <label for="contact-botcheck" data-i18n="contact.bot">Leave this unchecked</label>
             <input type="checkbox" id="contact-botcheck" name="botcheck" tabindex="-1" autocomplete="off">
           </div>
 
           <div class="form-group">
-            <label for="contact-name">// OPERATOR_IDENTITY (NAME) <span aria-hidden="true">*</span></label>
-            <input type="text" id="contact-name" name="name" class="form-control" placeholder="Your full name" autocomplete="name" enterkeyhint="next" maxlength="100" required>
+            <label for="contact-name"><span data-i18n="contact.name">Name</span> <span aria-hidden="true">*</span></label>
+            <input type="text" id="contact-name" name="name" class="form-control" placeholder="Your full name" data-hi-placeholder="आपका पूरा नाम" autocomplete="name" enterkeyhint="next" maxlength="100" required>
           </div>
 
           <div class="form-group">
-            <label for="contact-email">// RETURN_NODE (EMAIL) <span aria-hidden="true">*</span></label>
+            <label for="contact-email"><span data-i18n="contact.email">Email</span> <span aria-hidden="true">*</span></label>
             <input type="email" id="contact-email" name="email" class="form-control" placeholder="name@example.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required>
           </div>
 
-          <div class="form-group">
-            <label for="contact-subject">// DISPATCH_SUBJECT</label>
-            <input type="text" id="contact-subject" name="subject" class="form-control" placeholder="Security Audit / Hindi Training / Research Collab" enterkeyhint="next" maxlength="140">
+          <div class="form-group topic-field">
+            <label for="contact-subject" data-i18n="contact.subject">Subject</label>
+            <input type="text" id="contact-subject" name="subject" class="form-control" placeholder="Choose a topic or write your own" data-hi-placeholder="सुरक्षा जाँच / हिन्दी प्रशिक्षण / शोध में सहयोग" enterkeyhint="next" maxlength="140">
+            <div class="topic-options" role="group" aria-label="Subject suggestions" data-hi-label="विषय सुझाव" hidden>
+              <button type="button" data-i18n="topic.security">Security review</button>
+              <button type="button" data-i18n="topic.training">Hindi workshop</button>
+              <button type="button" data-i18n="topic.paper">Research collaboration</button>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="contact-message">// TRANSMISSION_PAYLOAD (MESSAGE) <span aria-hidden="true">*</span></label>
-            <textarea id="contact-message" name="message" class="form-control" placeholder="Share scope, timeline, or collaboration details..." enterkeyhint="done" maxlength="2000" required></textarea>
+            <label for="contact-message"><span data-i18n="contact.message">Message</span> <span aria-hidden="true">*</span></label>
+            <textarea id="contact-message" name="message" class="form-control" placeholder="Share scope, timeline, or collaboration details..." data-hi-placeholder="काम, समय और सहयोग का विवरण लिखें…" enterkeyhint="done" maxlength="2000" required></textarea>
           </div>
 
           <button type="submit" id="contact-submit-btn" class="btn btn-primary">
@@ -1058,7 +939,7 @@
               <line x1="22" y1="2" x2="11" y2="13"/>
               <polygon points="22 2 15 22 11 13 2 9 22 2"/>
             </svg>
-            <span id="contact-submit-label">Transmit Payload</span>
+            <span id="contact-submit-label" data-i18n="contact.send">Send message</span>
           </button>
 
           <div id="contact-form-status" class="form-status" role="status" aria-live="polite"></div>
@@ -1067,15 +948,16 @@
       </div>
 
       <div class="contact-channels-card">
-        <div class="surface-card direct-phone-box">
+        <h3 class="direct-title" data-i18n="contact.direct">Direct contact</h3>
+        <div class="direct-phone-box">
           <h3 class="channel-card-title">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
             </svg>
-            DIRECT VOICE &amp; COMMS LINE
+            <span data-i18n="contact.voice">Phone and WhatsApp</span>
           </h3>
 
-          <button type="button" class="copy-trigger-btn" id="copy-phone-trigger" aria-label="Copy phone number +91 73897 18429">
+          <button type="button" class="copy-trigger-btn" id="copy-phone-trigger" data-hi-label="फ़ोन नंबर कॉपी करें" aria-label="Copy phone number +91 73897 18429">
             <span>+91 73897 18429</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--cyber-cyan)" stroke-width="2" aria-hidden="true" focusable="false">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
@@ -1085,14 +967,14 @@
           <div id="copy-phone-toast" class="inline-status" role="status" aria-live="polite"></div>
 
           <div class="phone-actions">
-            <a href="tel:+917389718429" class="phone-chip-btn">Direct Dial</a>
-            <a href="https://wa.me/917389718429" target="_blank" rel="noopener noreferrer" class="phone-chip-btn whatsapp-chip">WhatsApp</a>
+            <a href="tel:+917389718429" class="phone-chip-btn" data-i18n="contact.call">Call now ↗</a>
+            <a href="https://wa.me/917389718429" target="_blank" rel="noopener noreferrer" class="phone-chip-btn whatsapp-chip">WhatsApp ↗</a>
           </div>
         </div>
 
-        <div class="surface-card direct-email-box">
-          <h3 class="channel-card-title">DIRECT EMAIL CHANNEL</h3>
-          <button type="button" class="copy-trigger-btn email-btn" id="copy-email-trigger" aria-label="Copy email address viphacker.100.org@gmail.com">
+        <div class="direct-email-box">
+          <h3 class="channel-card-title" data-i18n="contact.mail">Email</h3>
+          <button type="button" class="copy-trigger-btn email-btn" id="copy-email-trigger" data-hi-label="ईमेल पता कॉपी करें" aria-label="Copy email address viphacker.100.org@gmail.com">
             <span>viphacker.100.org@gmail.com</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
@@ -1100,16 +982,14 @@
             </svg>
           </button>
           <div id="copy-toast" class="inline-status" role="status" aria-live="polite"></div>
+          <a href="mailto:viphacker.100.org@gmail.com" class="phone-chip-btn" data-i18n="contact.compose">Write an email ↗</a>
         </div>
 
-        <div class="surface-card">
-          <h3 class="channel-card-title">DIGITAL FOOTPRINT NODES</h3>
+        <div class="social-block">
+          <h3 class="channel-card-title" data-i18n="contact.links">Find me online</h3>
           <div class="uplink-channels-list">
-            <a class="uplink-link cyan-link" href="tel:+917389718429"><span>Phone Call</span><span aria-hidden="true">&nearr;</span></a>
-            <a class="uplink-link whatsapp-link" href="https://wa.me/917389718429" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><span aria-hidden="true">&nearr;</span></a>
             <a class="uplink-link" href="https://github.com/VIPHACKER100" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">&nearr;</span></a>
             <a class="uplink-link" href="https://www.linkedin.com/in/viphacker100/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">&nearr;</span></a>
-            <a class="uplink-link purple-link" href="./research/smart-energy-iot.html"><span>Research</span><span aria-hidden="true">&nearr;</span></a>
             <a class="uplink-link" href="https://www.youtube.com/@viphacker100" target="_blank" rel="noopener noreferrer"><span>YouTube</span><span aria-hidden="true">&nearr;</span></a>
             <a class="uplink-link" href="https://t.me/viphacker100" target="_blank" rel="noopener noreferrer"><span>Telegram</span><span aria-hidden="true">&nearr;</span></a>
             <a class="uplink-link" href="https://www.instagram.com/viphacker.100/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span aria-hidden="true">&nearr;</span></a>
@@ -1128,24 +1008,25 @@
   <div class="container">
     <div class="footer-content">
       <div class="footer-brand">
-        <div class="name">VIPHACKER.100 &bull; Aryan Ahirwar</div>
-        <div class="motto">$ chmod +x curiosity &amp;&amp; defend ethically &bull; Comms: +91 73897 18429</div>
+        <a class="footer-home" href="#page-top"><span aria-hidden="true">&gt;_</span> VIPHACKER.100</a>
         <div class="footer-links">
           <a href="./.well-known/security.txt">security.txt</a>
           <a href="./llms.txt">llms.txt</a>
-          <a href="./research/smart-energy-iot.html">Research Paper</a>
-          <a href="./sitemap.xml">Sitemap</a>
+          <a href="./research/smart-energy-iot.html" data-i18n="hero.paper">Research Paper</a>
+          <a href="./sitemap.xml" data-i18n="ui.sitemap">Sitemap</a>
         </div>
       </div>
 
       <div class="footer-meta">
-        <div>&copy; <span id="year-span">2026</span> Aryan Ahirwar. All rights reserved.</div>
+        <a class="footer-top" href="#page-top" data-i18n="footer.top">Back to top ↑</a>
+        <div>&copy; <span id="year-span">2026</span> Aryan Ahirwar</div>
         <div class="footer-meta-sub">SAGE University, Indore &bull; Shujalpur, MP, India</div>
       </div>
     </div>
   </div>
 </footer>
 
+<script type="application/json" id="profile-data">{"siteUrl":"https://aryanahirwar.in/","identity":{"name":"Aryan Ahirwar","alias":"VIPHACKER.100","role":"Founder & CEO, VIPHACKER.100","tagline":"Cybersecurity Researcher, Ethical Hacker & Hindi-First Security Educator","degree":"Bachelor of Computer Applications (BCA)","institution":"SAGE University, Indore","location":"Shujalpur, Madhya Pradesh, India","founded":"2023-07","githubUser":"VIPHACKER100"},"contact":{"phoneDisplay":"+91 73897 18429","phoneHref":"+917389718429","whatsappUrl":"https://wa.me/917389718429","email":"viphacker.100.org@gmail.com","web3formsAccessKey":"05381494-db35-49a2-8202-b848c2888ec4","socials":{"github":"https://github.com/VIPHACKER100","linkedin":"https://www.linkedin.com/in/viphacker100/","youtube":"https://www.youtube.com/@viphacker100","telegram":"https://t.me/viphacker100","instagram":"https://www.instagram.com/viphacker.100/"}},"research":{"id":"VB-2026-0013","title":"An AI-Based Occupancy-Aware Smart Energy Management System for Classroom Automation Using Computer Vision and IOT","authors":["Teena Yadav (Assistant Professor)","Anjali Dewda","Aryan Ahirwar"],"affiliation":"SAGE University, Indore","journal":"Vindhyan Bloom Research Journal","section":"IT & Business Analytics","issn":"2319-8478","volume":"15","issue":"2","publishedDate":"2026-04-23","publishedDisplay":"23 Apr 2026","doi":"10.5281/zenodo.19737528","doiUrl":"https://doi.org/10.5281/zenodo.19737528","journalUrl":"https://vindhyanbloom.com/paper_detail.php?id=VB-2026-0013","pdfUrl":"https://vindhyanbloom.com/uploads/papers/PUB_18_20260425.pdf","localPage":"./research/smart-energy-iot.html","bibtex":"@article{yadav2026occupancy,\n  title     = {An AI-Based Occupancy-Aware Smart Energy Management System for Classroom Automation Using Computer Vision and IOT},\n  author    = {Yadav, Teena and Dewda, Anjali and Ahirwar, Aryan},\n  journal   = {Vindhyan Bloom Research Journal},\n  volume    = {15},\n  number    = {2},\n  year      = {2026},\n  month     = apr,\n  issn      = {2319-8478},\n  doi       = {10.5281/zenodo.19737528},\n  url       = {https://vindhyanbloom.com/paper_detail.php?id=VB-2026-0013}\n}","apa":"Yadav, T., Dewda, A., & Ahirwar, A. (2026). An AI-Based Occupancy-Aware Smart Energy Management System for Classroom Automation Using Computer Vision and IOT. Vindhyan Bloom Research Journal, 15(2). https://doi.org/10.5281/zenodo.19737528"},"repos":{"blockList":["VIPBOMBER-V2","tbomb","SnapBrute","SocialMediaHackingToolkit","insta-hack","defacement","Activate_Microsoft_Office_All"],"featuredOrder":["ReconMaster","VIPSQLi","DarkWin-AATK","LLM-COUNCIL","PhishShield-Engine","DarkWin-NGASR","vip-sqli-scanner-dashboard","OSINT-TOOLs","Inkflow"],"descriptions":{"ReconMaster":"Comprehensive reconnaissance framework integrating multiple security tools. Automates subdomain discovery, DNS validation, and asset mapping.","VIPSQLi":"Fast, accurate, and safe SQL injection triage tool that identifies real vulnerabilities in under 30 seconds without destructive payloads.","DarkWin-AATK":"Advanced Automation Toolkit tailored for ethical hackers, bug bounty researchers, and rapid security reconnaissance.","vip-sqli-scanner-dashboard":"Full-stack cybersecurity dashboard interface for the VIPSQLi vulnerability scanner engine.","Inkflow":"AI-assisted handwriting synthesis engine and productivity document generator.","LLM-COUNCIL":"Five-persona AI deliberation council that anonymously debates, peer-reviews, and renders non-hedging cybersecurity assessments.","DarkWin-NGASR":"Modular security research and automation engine with 500+ scan modules and AI-driven classification.","PhishShield-Engine":"AI-powered email security platform detecting phishing, lookalike domains, homograph attacks, and header spoofs.","OSINT-TOOLs":"Curated toolkit and utilities designed for open-source intelligence practitioners and investigators.","BigBountyRecon":"Automated recon methodology utilizing 66 Google dork techniques and open-source intelligence probes.","ParamSpider":"URL mining utility querying web archives to extract parameter endpoints for fuzzing and bug bounty hunts."},"categoryMap":{"ReconMaster":"recon","VIPSQLi":"tools","DarkWin-AATK":"tools","vip-sqli-scanner-dashboard":"tools","DarkWin-NGASR":"tools","ParamSpider":"recon","OSINT-TOOLs":"recon","BigBountyRecon":"recon","PhishShield-Engine":"ai","LLM-COUNCIL":"ai","Inkflow":"ai"},"fallback":[{"name":"ReconMaster","html_url":"https://github.com/VIPHACKER100/ReconMaster","stargazers_count":2,"forks_count":0,"language":"Python","fork":false,"updated_at":"2026-08-15T00:00:00Z"},{"name":"VIPSQLi","html_url":"https://github.com/VIPHACKER100/VIPSQLi","stargazers_count":1,"forks_count":0,"language":"Python","fork":false,"updated_at":"2026-08-10T00:00:00Z"},{"name":"DarkWin-AATK","html_url":"https://github.com/VIPHACKER100/DarkWin-AATK","stargazers_count":1,"forks_count":0,"language":"Python","fork":false,"updated_at":"2026-08-05T00:00:00Z"},{"name":"LLM-COUNCIL","html_url":"https://github.com/VIPHACKER100/LLM-COUNCIL","stargazers_count":1,"forks_count":0,"language":"Python","fork":false,"updated_at":"2026-07-28T00:00:00Z"},{"name":"PhishShield-Engine","html_url":"https://github.com/VIPHACKER100/PhishShield-Engine","stargazers_count":1,"forks_count":0,"language":"Python","fork":false,"updated_at":"2026-07-20T00:00:00Z"},{"name":"DarkWin-NGASR","html_url":"https://github.com/VIPHACKER100/DarkWin-NGASR","stargazers_count":1,"forks_count":0,"language":"Python","fork":false,"updated_at":"2026-07-12T00:00:00Z"},{"name":"vip-sqli-scanner-dashboard","html_url":"https://github.com/VIPHACKER100/vip-sqli-scanner-dashboard","stargazers_count":1,"forks_count":0,"language":"TypeScript","fork":false,"updated_at":"2026-07-04T00:00:00Z"},{"name":"OSINT-TOOLs","html_url":"https://github.com/VIPHACKER100/OSINT-TOOLs","stargazers_count":0,"forks_count":0,"language":"HTML","fork":false,"updated_at":"2026-06-18T00:00:00Z"},{"name":"Inkflow","html_url":"https://github.com/VIPHACKER100/Inkflow","stargazers_count":0,"forks_count":0,"language":"JavaScript","fork":false,"updated_at":"2026-06-10T00:00:00Z"}]}}</script>
 <script type="module" src="./js/main.js"></script>
 </body>
 </html>

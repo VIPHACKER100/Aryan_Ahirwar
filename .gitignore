@@ -9,3 +9,5 @@ skills-lock.json
 *.backup
 .DS_Store
 Thumbs.db
+
+node_modules/
